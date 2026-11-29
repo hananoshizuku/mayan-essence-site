@@ -68,7 +68,7 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
   <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
   <a href="index.dc.html#monshou">20の紋章</a>
   <a href="index.dc.html#shindan">紋章診断</a>
-  <a href="cycle13.html" aria-current="page">13年サイクル</a>
+  <a href="cycle13.html" aria-current="page">13年サイクル・年を読む</a>
   <a href="tzolkin.html">ツォルキン表</a>
   <a href="index.dc.html#faq">よくある質問</a>
   <a href="toriatsukai.dc.html">お取り扱い</a>
@@ -87,6 +87,18 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
       </div>
       <div class="fig"><svg id="ring" role="img" aria-label="13年サイクルの輪"></svg></div>
     </div>
+  </section>
+
+  <section id="nen" style="padding: 24px 0 56px;">
+    <span class="kicker">年を読む</span>
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;"><span id="nenTitle">2027</span>年は、どんな年？</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">13の月の暦では、1年は7月26日に始まります。その日のKINが「その年のKIN（みんなの年のエネルギー）」。そこに、あなたの年回りのKINと13年サイクル、紋章の関係を重ねて読みます。</p>
+    <div style="display: flex; gap: var(--space-3); align-items: end; flex-wrap: wrap; margin-top: 22px;">
+      <div class="field" style="margin: 0; flex: 0 1 160px;"><label for="nenY">見たい年</label><input class="input" type="number" id="nenY" min="1900" max="2100" step="1" value="2027" inputmode="numeric"></div>
+      <button type="button" class="btn btn-secondary" id="nenPrev">前の年</button>
+      <button type="button" class="btn btn-secondary" id="nenNext">次の年</button>
+    </div>
+    <div id="nenBox" style="margin-top: 26px;"></div>
   </section>
 
   <section style="padding: 24px 0 56px;">
@@ -220,8 +232,61 @@ function relation() {
     <ul class="facts" style="margin-top: 22px; max-width: 760px;">${['guide', 'ruiji', 'hantai', 'shinpi'].map(x => `<li style="display:block"><b>${REL[x][0]}</b>　<span class="muted">${REL[x][1]}</span></li>`).join('')}</ul>
     <p class="note muted" style="margin-top: 14px;">ここでは、神秘KINをあなたと同じ音で出しています。流派によっては、神秘KINを鏡の向こうKIN（足して261）と同じものとして扱うこともあります。</p>`;
 }
+// ---- 年を読む ----
+const TNAME = ['磁気','月','電気','自己存在','倍音','律動','共振','銀河','太陽','惑星','スペクトル','水晶','宇宙'];
+const BLACK = new Set([1,20,22,39,43,50,51,58,64,69,72,77,85,88,93,96,106,107,108,109,110,111,112,113,114,115,146,147,148,149,150,151,152,153,154,155,165,168,173,176,184,189,192,197,203,210,211,218,222,239,241,260]);
+const fullName = k => { const sl = sealOf(k), m = /^(赤い|白い|青い|黄色い)(.+)$/.exec(sl.name); return m ? `${m[1]}${TNAME[toneOf(k) - 1]}の${m[2]}` : sl.name; };
+const kwOf = k => (sealOf(k).kw || []).join('・');
+// KIN x が、生まれたKIN b から見てどんな関係か
+const relTo = (x, b) => {
+  const out = [], sb = mod(b - 1, 20), tb = toneOf(b), sx = mod(x - 1, 20);
+  if (x === b) out.push(['あなたと同じKIN', '生まれた日とまったく同じエネルギーが巡ってきます。']);
+  else if (sx === sb) out.push(['あなたと同じ紋章', '同じキャラクターの紋章です。']);
+  if (x === 261 - b) out.push(['あなたの鏡の向こうKIN', '足すと261になる、鏡に映したような関係のKINです。']);
+  if (sx === mod(sb + GUIDE[(tb - 1) % 5], 20) && sx !== sb) out.push(['あなたのガイドの紋章', REL.guide[1]]);
+  if (sx === mod(17 - sb, 20)) out.push(['あなたの類似の紋章', REL.ruiji[1]]);
+  if (sx === mod(sb + 10, 20)) out.push(['あなたの反対の紋章', REL.hantai[1]]);
+  if (sx === mod(19 - sb, 20)) out.push(['あなたの神秘の紋章', REL.shinpi[1]]);
+  const extra = [];
+  if (toneOf(x) === tb) extra.push(`音があなたと同じ（音${tb}）`);
+  if (wsOf(x).no === wsOf(b).no) extra.push(`ウェイブスペルがあなたと同じ（${wsOf(b).name}）`);
+  if (sealOf(x).c === sealOf(b).c && sx !== sb) extra.push('紋章の色があなたと同じ');
+  return { out, extra };
+};
+const kinCard = (label, k, sub) => { const sl = sealOf(k), c = COLORS[sl.c] || {};
+  return `<div style="background:${c.bg || 'var(--color-neutral-100)'};border-top:6px solid ${c.accent || 'var(--color-accent)'};border-radius:var(--radius-lg);padding:18px 22px;">
+    <span style="font-size:12.5px;letter-spacing:.06em;color:${c.deep || 'inherit'}">${label}</span>
+    <h3 style="font-size:21px;line-height:1.45;margin:6px 0 0;"><a href="monshou.dc.html?n=${sl.no}" style="color:inherit;text-decoration:none">KIN${k} ${fullName(k)}</a></h3>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.9;" class="muted">紋章：${kwOf(k)}<br>音${toneOf(k)}：${TONE[toneOf(k) - 1]}<br>ウェイブスペル：${wsOf(k).name}${BLACK.has(k) ? '<br>黒KIN' : ''}</p>${sub || ''}</div>`; };
+const relHtml = (x, b) => { const { out, extra } = relTo(x, b);
+  let h = out.map(([t, d]) => `<p style="margin:10px 0 0;font-size:14.5px;line-height:1.9;"><b>${t}</b>　<span class="muted">${d}</span></p>`).join('');
+  if (extra.length) h += `<p style="margin:8px 0 0;font-size:14px;line-height:1.9;" class="muted">重なり：${extra.join('、')}</p>`;
+  if (!out.length && !extra.length) h = '<p style="margin:10px 0 0;font-size:14px;line-height:1.9;" class="muted">あなたの紋章とは、類似・反対・神秘・ガイドの関係はありません。</p>';
+  return h; };
+function nen() {
+  let Y = parseInt($('nenY').value, 10); if (!(Y >= 1900 && Y <= 2100)) return;
+  $('nenTitle').textContent = Y;
+  const yk = window.calcKin(Y, 7, 26).kin, pk = window.calcKin(Y - 1, 7, 26).kin;
+  let h = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);">`;
+  h += kinCard(`${Y}年の年のKIN（${Y}/7/26〜${Y + 1}/7/25）`, yk, st ? `<div style="margin-top:12px;border-top:1px solid var(--color-divider);padding-top:4px;">${relHtml(yk, st.bk)}</div>` : '');
+  if (st) {
+    const a = Y - st.b.y;
+    if (a >= 0) {
+      const k = st.yk(a), t = toneOf(k), bd = bday(st.b, Y), cyc = Math.floor((st.bt - 1 + a) / 13) + 1;
+      h += kinCard(`あなたの${Y}年の年回り（${bd.m}/${bd.d}の誕生日から・${a}歳）`, k,
+        `<p style="margin:12px 0 0;font-size:15px;line-height:1.9;"><b>13年サイクルの${t}年目</b>（第${cyc}の13年）${t === 1 ? '　新しい13年のはじまり' : t === 13 ? '　13年のしめくくり' : ''}</p><div style="border-top:1px solid var(--color-divider);margin-top:10px;padding-top:4px;">${relHtml(k, st.bk)}</div>`);
+    }
+  }
+  h += '</div>';
+  const before = `${Y}/1/1〜${Y}/7/25は、ひとつ前の年のKIN（KIN${pk} ${fullName(pk)}）の流れの中にあります。`;
+  h += `<p class="note muted" style="margin-top:16px;">${before}${st ? '' : '　上で生年月日を入れると、あなたの年回りと紋章の関係もいっしょに出ます。'}</p>`;
+  $('nenBox').innerHTML = h;
+}
 const ro = new ResizeObserver(draw); ro.observe(svg);
-birthEl.addEventListener('input', () => { calc(); relation(); }); baseEl.addEventListener('input', () => { calc(); relation(); });
+birthEl.addEventListener('input', () => { calc(); relation(); nen(); }); baseEl.addEventListener('input', () => { calc(); relation(); nen(); });
+$('nenY').addEventListener('input', nen);
+$('nenPrev').addEventListener('click', () => { $('nenY').value = (+$('nenY').value || 2027) - 1; nen(); });
+$('nenNext').addEventListener('click', () => { $('nenY').value = (+$('nenY').value || 2027) + 1; nen(); });
 $('copy').addEventListener('click', async () => {
   if (!st) return;
   const txt = ['年齢\t誕生日\tKIN\t年回りの紋章\t音\tウェイブスペル'].concat(rows.map(r => `${r.a}歳\t${fmt(r.bd)}\tKIN${r.k}\t${sealOf(r.k).name}\t音${toneOf(r.k)}（${TONE[toneOf(r.k) - 1]}）\t${wsOf(r.k).name}`)).join('\n');
@@ -229,7 +294,7 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(txt); btn.textContent = 'コピーしました'; } catch (e) { btn.textContent = 'コピーできませんでした'; }
   setTimeout(() => btn.textContent = '表をテキストでコピー', 1800);
 });
-calc(); relation();
+calc(); relation(); nen();
 }
 </script>
 </body>
