@@ -68,7 +68,7 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
   <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
   <a href="index.dc.html#monshou">20の紋章</a>
   <a href="index.dc.html#shindan">紋章診断</a>
-  <a href="cycle13.html" aria-current="page">13年サイクル・年を読む</a>
+  <a href="cycle13.html" aria-current="page">13年サイクル・年回り</a>
   <a href="tzolkin.html">ツォルキン表</a>
   <a href="index.dc.html#faq">よくある質問</a>
   <a href="toriatsukai.dc.html">お取り扱い</a>
@@ -91,8 +91,8 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
 
   <section id="nen" style="padding: 24px 0 56px;">
     <span class="kicker">年を読む</span>
-    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;"><span id="nenTitle">2027</span>年は、どんな年？</h2>
-    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">13の月の暦では、1年は7月26日に始まります。その日のKINが「その年のKIN（みんなの年のエネルギー）」。そこに、あなたの年回りのKINと13年サイクル、紋章の関係を重ねて読みます。</p>
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;"><span id="nenTitle">2027</span>年の誕生日からは、どんな1年？</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">誕生日から次の誕生日の前日までの1年間には、その年の「年回りのKIN」が巡ってきます。その年回りKINの紋章・音・ウェイブスペルと、13年サイクルの何年目か、その1年を支える紋章（ガイド・類似・反対・神秘）、生まれたKINとの関係をまとめて見られます。</p>
     <div style="display: flex; gap: var(--space-3); align-items: end; flex-wrap: wrap; margin-top: 22px;">
       <div class="field" style="margin: 0; flex: 0 1 160px;"><label for="nenY">見たい年</label><input class="input" type="number" id="nenY" min="1900" max="2100" step="1" value="2027" inputmode="numeric"></div>
       <button type="button" class="btn btn-secondary" id="nenPrev">前の年</button>
@@ -266,21 +266,28 @@ const relHtml = (x, b) => { const { out, extra } = relTo(x, b);
 function nen() {
   let Y = parseInt($('nenY').value, 10); if (!(Y >= 1900 && Y <= 2100)) return;
   $('nenTitle').textContent = Y;
-  const yk = window.calcKin(Y, 7, 26).kin, pk = window.calcKin(Y - 1, 7, 26).kin;
-  let h = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);">`;
-  h += kinCard(`${Y}年の年のKIN（${Y}/7/26〜${Y + 1}/7/25）`, yk, st ? `<div style="margin-top:12px;border-top:1px solid var(--color-divider);padding-top:4px;">${relHtml(yk, st.bk)}</div>` : '');
-  if (st) {
-    const a = Y - st.b.y;
-    if (a >= 0) {
-      const k = st.yk(a), t = toneOf(k), bd = bday(st.b, Y), cyc = Math.floor((st.bt - 1 + a) / 13) + 1;
-      h += kinCard(`あなたの${Y}年の年回り（${bd.m}/${bd.d}の誕生日から・${a}歳）`, k,
-        `<p style="margin:12px 0 0;font-size:15px;line-height:1.9;"><b>13年サイクルの${t}年目</b>（第${cyc}の13年）${t === 1 ? '　新しい13年のはじまり' : t === 13 ? '　13年のしめくくり' : ''}</p><div style="border-top:1px solid var(--color-divider);margin-top:10px;padding-top:4px;">${relHtml(k, st.bk)}</div>`);
-    }
-  }
+  const box = $('nenBox');
+  if (!st) { box.innerHTML = '<p class="muted">上で生年月日を入れると、ここにその年の誕生日からの1年が出ます。</p>'; return; }
+  const a = Y - st.b.y;
+  if (a < 0) { box.innerHTML = '<p class="muted">生まれる前の年です。</p>'; return; }
+  const k = st.yk(a), t = toneOf(k), bd = bday(st.b, Y), nb = bday(st.b, Y + 1), cyc = Math.floor((st.bt - 1 + a) / 13) + 1;
+  const s = mod(k - 1, 20);
+  const kg = kinFrom(mod(s + GUIDE[(t - 1) % 5], 20), t), kr = kinFrom(mod(17 - s, 20), t), kh = mod(k + 129, 260) + 1, ks = kinFrom(mod(19 - s, 20), t);
+  const end = new Date(nb.y, nb.m - 1, nb.d - 1);
+  let h = `<p style="margin:0 0 14px;font-size:16px;line-height:1.9;"><b>${Y}/${bd.m}/${bd.d}〜${end.getFullYear()}/${end.getMonth() + 1}/${end.getDate()}</b>（${a}歳の1年）</p>`;
+  h += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);">`;
+  h += kinCard('この1年の年回りKIN', k, `<p style="margin:12px 0 0;font-size:15px;line-height:1.9;"><b>13年サイクルの${t}年目</b>（第${cyc}の13年）${t === 1 ? '<br>新しい13年のはじまりの年' : t === 13 ? '<br>13年のしめくくりの年' : t === 7 ? '<br>13年のまんなかの年' : ''}${a > 0 && a % 52 === 0 ? '<br>生まれたKINに戻る年' : ''}</p>`);
+  h += `<div class="card" style="padding:18px 22px;"><span style="font-size:12.5px;letter-spacing:.06em;" class="muted">生まれたKIN（KIN${st.bk} ${fullName(st.bk)}）から見ると</span>${relHtml(k, st.bk)}</div>`;
   h += '</div>';
-  const before = `${Y}/1/1〜${Y}/7/25は、ひとつ前の年のKIN（KIN${pk} ${fullName(pk)}）の流れの中にあります。`;
-  h += `<p class="note muted" style="margin-top:16px;">${before}${st ? '' : '　上で生年月日を入れると、あなたの年回りと紋章の関係もいっしょに出ます。'}</p>`;
-  $('nenBox').innerHTML = h;
+  h += `<h3 style="font-size:19px;margin:30px 0 14px;">この1年を支える紋章</h3>
+    <div class="cross">
+      <div style="grid-area:g">${card(REL.guide[0], kg, kg === k ? '年回りの紋章そのものがガイド' : '')}</div>
+      <div style="grid-area:h">${card(REL.hantai[0], kh)}</div>
+      <div style="grid-area:c">${card(`${a}歳の年回り`, k, `ウェイブスペル：${wsOf(k).name}`)}</div>
+      <div style="grid-area:r">${card(REL.ruiji[0], kr)}</div>
+      <div style="grid-area:s">${card(REL.shinpi[0], ks)}</div>
+    </div>`;
+  box.innerHTML = h;
 }
 const ro = new ResizeObserver(draw); ro.observe(svg);
 birthEl.addEventListener('input', () => { calc(); relation(); nen(); }); baseEl.addEventListener('input', () => { calc(); relation(); nen(); });
