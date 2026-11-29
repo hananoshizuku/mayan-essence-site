@@ -282,13 +282,12 @@ const TONE_INFO = [
 const toneStrip = cur => `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">${TONE_INFO.map((x, i) => {
   const n = i + 1, on = n === cur, done = n < cur;
   return `<span style="padding:6px 10px;border-radius:999px;font-size:13px;white-space:nowrap;${on ? 'background:var(--color-accent);color:#fff;font-weight:700;' : done ? 'background:var(--color-accent-100);' : 'background:var(--color-surface);opacity:.75;'}">${n} ${x[0]}</span>`; }).join('')}</div>`;
-const toneCard = (t, title) => { const x = TONE_INFO[t - 1];
+const toneCard = (t, title, year) => { const x = TONE_INFO[t - 1];
   return `<div class="card" style="padding:20px 22px;margin-top:var(--space-4);">
     <span style="font-size:12.5px;letter-spacing:.06em;" class="muted">${title}</span>
     <h3 style="font-size:21px;line-height:1.45;margin:6px 0 0;">音${t}・${TNAME[t - 1]}の音 — ${x[0]}</h3>
     <p style="margin:10px 0 0;font-size:14.5px;line-height:2;"><b>音の性質</b>　<span class="muted">${x[1]}（キーワード：${TONE[t - 1]}）</span></p>
-    <p style="margin:6px 0 0;font-size:14.5px;line-height:2;"><b>この1年に当てはめると</b>　<span class="muted">${x[2]}</span></p>
-    ${toneStrip(t)}</div>`; };
+    ${year ? `<p style="margin:6px 0 0;font-size:14.5px;line-height:2;"><b>この1年に当てはめると</b>　<span class="muted">${x[2]}</span></p>${toneStrip(t)}` : `<p style="margin:6px 0 0;font-size:14px;line-height:2;" class="muted">生まれ持った音は一生変わりません。年回りの音は、誕生日ごとに1つずつ進みます。</p>`}</div>`; };
 function nen() {
   let Y = parseInt($('nenY').value, 10); if (!(Y >= 1900 && Y <= 2100)) return;
   $('nenTitle').textContent = Y;
@@ -305,7 +304,8 @@ function nen() {
   h += kinCard('この1年の年回りKIN', k, `<p style="margin:12px 0 0;font-size:15px;line-height:1.9;"><b>13年サイクルの${t}年目</b>（第${cyc}の13年）${t === 1 ? '<br>新しい13年のはじまりの年' : t === 13 ? '<br>13年のしめくくりの年' : t === 7 ? '<br>13年のまんなかの年' : ''}${a > 0 && a % 52 === 0 ? '<br>生まれたKINに戻る年' : ''}</p>`);
   h += `<div class="card" style="padding:18px 22px;"><span style="font-size:12.5px;letter-spacing:.06em;" class="muted">生まれたKIN（KIN${st.bk} ${fullName(st.bk)}）から見ると</span>${relHtml(k, st.bk)}</div>`;
   h += '</div>';
-  h += toneCard(t, `この1年の音（13年サイクルの${t}年目）`);
+  h += toneCard(st.bt, `あなたの生まれ持った音（KIN${st.bk}）`, false);
+  h += toneCard(t, `この1年の年回りの音（13年サイクルの${t}年目）`, true);
   h += `<h3 style="font-size:19px;margin:30px 0 14px;">この1年を支える紋章</h3>
     <div class="cross">
       <div style="grid-area:g">${card(REL.guide[0], kg, kg === k ? '年回りの紋章そのものがガイド' : '')}</div>
