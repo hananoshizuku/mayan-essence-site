@@ -44,6 +44,13 @@ tr.cyc td { background: var(--color-surface); font-weight: 700; padding-top: 14p
 tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
 .empty { padding: 40px 0; text-align: center; }
 .note { font-size: 14px; line-height: 2; max-width: 48em; }
+.cross { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". g ." "h c r" ". s ."; gap: 16px; max-width: 760px; }
+.rc { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: var(--radius-md); text-decoration: none; color: var(--color-text); height: 100%; }
+.rc:hover { color: var(--color-text); filter: brightness(0.97); }
+.rl { font-size: 12.5px; letter-spacing: 0.06em; }
+.rn { font-size: 19px; line-height: 1.4; }
+.rk, .rd { font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+@media (max-width: 600px) { .cross { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "c c" "g r" "h s"; } }
 @media (max-width: 820px) { .top { grid-template-columns: minmax(0, 1fr); } .fig { min-height: 360px; } }
 @media (prefers-reduced-motion: no-preference) { .pulse { animation: p 2.4s ease-in-out infinite; } @keyframes p { 50% { opacity: .3; } } }
 @media (max-width: 600px) {
@@ -88,13 +95,9 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
   </section>
 
   <section id="kankei" style="padding: 24px 0 56px;">
-    <span class="kicker">ふたりの関係性</span>
-    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">あの人とは、どんな関係？</h2>
-    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">上に入れた生年月日の方（あなた）と、もうひとりの生年月日をくらべます。太陽の紋章どうしの関係（類似・反対・神秘・ガイド）と、KIN・音・色・ウェイブスペルの重なりを見ています。</p>
-    <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: end; margin-top: 24px;">
-      <div class="field" style="margin: 0; flex: 0 1 220px;"><label for="name2">相手の呼び名（なくても可）</label><input class="input" type="text" id="name2" maxlength="20" placeholder="例：夫、Aさん"></div>
-      <div class="field" style="margin: 0; flex: 0 1 220px;"><label for="birth2">相手の生年月日</label><input class="input" type="date" id="birth2" min="1900-01-01" max="2100-12-31"></div>
-    </div>
+    <span class="kicker">紋章の関係（相関KIN）</span>
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">あなたのKINと関係の深い紋章</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">上に入れた生年月日のKINから、ガイド・類似・反対・神秘の紋章と、鏡の向こうKINを出しています。ガイド・類似・反対のKINは、あなたと同じ音のKINです。</p>
     <div id="rel" style="margin-top: 28px;"></div>
   </section>
 
@@ -185,58 +188,39 @@ function draw() {
   s += `<text x="${cx}" y="${cy + 62}" text-anchor="middle" font-size="13" fill="${mute}">13年サイクルの${t}年目</text>`;
   svg.innerHTML = s;
 }
-// ---- ふたりの関係性 ----
-const GUIDE = [0, 12, 4, 16, 8]; // 音1,6,11=同じ / 2,7,12=+12 / 3,8,13=+4 / 4,9=-4 / 5,10=-8
-const oracle = k => { const s = mod(k - 1, 20), t = toneOf(k); return {
-  self: DATA[s], ruiji: DATA[mod(17 - s, 20)], hantai: DATA[mod(s + 10, 20)], shinpi: DATA[mod(19 - s, 20)], guide: DATA[mod(s + GUIDE[(t - 1) % 5], 20)] }; };
+// ---- 紋章の関係（相関KIN） ----
+const GUIDE = [0, 12, 4, 16, 8]; // 音1,6,11=同じ紋章 / 2,7,12=+12 / 3,8,13=+4 / 4,9=-4 / 5,10=+8
+const kinFrom = (s, t) => { for (let k = 1; k <= 260; k++) if (mod(k - 1, 20) === s && toneOf(k) === t) return k; return 0; };
 const REL = {
-  same: ['同じ紋章', '同じキャラクターを選んできた者どうし。感じ方や大事にしたいものが近く、分かり合いやすい一方、似ているからこそ同じところでつまずくことも。'],
-  ruiji: ['類似（パートナー）', '性質の近い、友だち・仲間のような関係。いっしょにいて自然体でいられ、背中を押し合えます。'],
-  hantai: ['反対（チャレンジ）', '見ている方向がちがう、刺激し合う関係。ぶつかることもありますが、自分にない視点をくれる、視野を広げ合える相手です。'],
-  shinpi: ['神秘', '表には見えにくい、深いところでつながる関係。言葉にしなくても通じ合うような、隠れた力をくれる相手です。'],
-  guide: ['ガイド', '導き手になる関係。相手のふるまいや言葉が、その人の進む道のヒントになります。']
+  guide: ['ガイドKIN', '導き手。この紋章の人やエネルギーが、進む道のヒントをくれます。'],
+  ruiji: ['類似KIN', '似た性質をもつ仲間・パートナー。いっしょにいて自然体でいられます。'],
+  hantai: ['反対KIN', '見ている方向がちがう、刺激をくれる相手。自分にない視点で視野を広げてくれます。'],
+  shinpi: ['神秘KIN', '表からは見えにくい、深いところでつながる関係。隠れた力を引き出してくれます。']
 };
-const relList = (ka, kb, na, nb) => {
-  const oa = oracle(ka), ob = oracle(kb), sb = sealOf(kb), out = [];
-  if (ka === kb) out.push(['同じKIN', 'KINまで同じ。260通りの中で同じ日のエネルギーを持つ、鏡のような存在です。']);
-  if (ka + kb === 261) out.push(['神秘KIN（KINの合計が261）', 'KINを足すと261になる、神秘の関係のなかでも特に深いとされる組み合わせです。']);
-  for (const key of ['same', 'ruiji', 'hantai', 'shinpi']) {
-    const target = key === 'same' ? oa.self : oa[key];
-    if (target.no === sb.no) out.push([REL[key][0], REL[key][1]]);
-  }
-  if (oa.guide.no === sb.no && ka !== kb) out.push([`ガイド（${nb}は${na}のガイドの紋章）`, REL.guide[1]]);
-  if (ob.guide.no === oa.self.no && ka !== kb) out.push([`ガイド（${na}は${nb}のガイドの紋章）`, REL.guide[1]]);
-  const extra = [];
-  if (toneOf(ka) === toneOf(kb)) extra.push(`音が同じ（音${toneOf(ka)}）`);
-  if (oa.self.c === sb.c && oa.self.no !== sb.no) extra.push(`紋章の色が同じ（${(COLORS[sb.c] || {}).label || ''}）`);
-  if (wsOf(ka).no === wsOf(kb).no) extra.push(`ウェイブスペル（魂の紋章）が同じ（${wsOf(ka).name}）`);
-  return { out, extra, oa, ob };
-};
-const oracleRow = (o, who) => `<div class="card" style="padding: 18px 20px;"><h3 style="font-size: 17px; margin-bottom: 10px;">${who}の紋章の関係</h3><ul class="facts" style="margin: 0;">${
-  [['本人', o.self], ['類似', o.ruiji], ['反対', o.hantai], ['神秘', o.shinpi], ['ガイド', o.guide]].map(([l, s]) => `<li><span>${l}</span><b>${chip(s)}</b></li>`).join('')}</ul></div>`;
-const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const card = (key, k, sub) => { const sl = sealOf(k), c = COLORS[sl.c] || {};
+  return `<a href="monshou.dc.html?n=${sl.no}" class="rc" style="background:${c.bg || 'var(--color-neutral-100)'};border-top:6px solid ${c.accent || 'var(--color-accent)'}">
+    <span class="rl" style="color:${c.deep || 'inherit'}">${key}</span><b class="rn">${sl.name}</b><span class="rk">KIN${k}・音${toneOf(k)}</span>${sub ? `<span class="rd">${sub}</span>` : ''}</a>`; };
 function relation() {
-  const box = $('rel'), b2 = parse($('birth2').value);
-  if (!st) { box.innerHTML = '<p class="muted">まず上で、あなたの生年月日を入れてください。</p>'; return; }
-  if (!b2) { box.innerHTML = '<p class="muted">相手の生年月日を入れると、ここに関係性が出ます。</p>'; return; }
-  const r2 = window.calcKin(b2.y, b2.m, b2.d); if (!r2) return;
-  const nb = esc($('name2').value.trim() || '相手'), na = 'あなた', ka = st.bk, kb = r2.kin;
-  const { out, extra, oa, ob } = relList(ka, kb, na, nb);
-  let age2 = 0; { const t = new Date(), base = parse(baseEl.value) || { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; age2 = base.y - b2.y; if (base.m < b2.m || (base.m === b2.m && base.d < b2.d)) age2--; }
-  const yk2 = mod(kb - 1 + 105 * Math.max(age2, 0), 260) + 1;
-  let h = `<div class="card elev-sm" style="padding: 24px;">
-    <p style="margin: 0; font-size: 15px; line-height: 2;">${na}：<b>KIN${ka}</b> ${chip(sealOf(ka))}・音${toneOf(ka)}　／　${nb}：<b>KIN${kb}</b> ${chip(sealOf(kb))}・音${toneOf(kb)}</p>`;
-  if (out.length) h += out.map(([t, d]) => `<div style="margin-top: 18px; background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 16px 20px;"><h3 style="font-size: 18px;">${t}</h3><p style="margin: 8px 0 0; font-size: 14.5px; line-height: 2;" class="muted">${d}</p></div>`).join('');
-  else h += `<p style="margin: 18px 0 0; font-size: 14.5px; line-height: 2;" class="muted">太陽の紋章どうしには、類似・反対・神秘・ガイドの関係はありません。関係に名前がつかないぶん、おたがいを先入観なく見られる組み合わせです。</p>`;
-  if (extra.length) h += `<p style="margin: 18px 0 0; font-size: 15px; line-height: 2;">重なっているところ：${extra.join('、')}</p>`;
-  if (age2 >= 0 && st.age >= 0) h += `<p style="margin: 12px 0 0; font-size: 15px; line-height: 2;">いまの13年サイクル：${na}は<b>${toneOf(st.yk(st.age))}年目</b>、${nb}は<b>${toneOf(yk2)}年目</b>（年回り KIN${yk2} ${chip(sealOf(yk2))}）</p>`;
-  h += `</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin-top: 20px;">${oracleRow(oa, na)}${oracleRow(ob, nb)}</div>
-    <p class="note muted" style="margin-top: 16px;">関係の見方は流派によって少しずつちがいます。ここでは、ドリームスペルの「類似・反対・神秘・ガイド」の考え方で、太陽の紋章どうしをくらべています。</p>`;
-  box.innerHTML = h;
+  const box = $('rel');
+  if (!st) { box.innerHTML = '<p class="muted">上で生年月日を入れると、ここに出ます。</p>'; return; }
+  const k = st.bk, s = mod(k - 1, 20), t = toneOf(k);
+  const kg = kinFrom(mod(s + GUIDE[(t - 1) % 5], 20), t), kr = kinFrom(mod(17 - s, 20), t), kh = mod(k - 1 + 130, 260) + 1, ks = 261 - k;
+  const ksT = kinFrom(mod(19 - s, 20), t);
+  box.innerHTML = `<div class="cross">
+      <div style="grid-area:g">${card(REL.guide[0], kg, kg === k ? '自分自身がガイド' : '')}</div>
+      <div style="grid-area:h">${card(REL.hantai[0], kh)}</div>
+      <div style="grid-area:c">${card('あなた（太陽の紋章）', k, `ウェイブスペル：${wsOf(k).name}`)}</div>
+      <div style="grid-area:r">${card(REL.ruiji[0], kr)}</div>
+      <div style="grid-area:s">${card(REL.shinpi[0], ksT)}</div>
+    </div>
+    <div class="card" style="margin-top: 22px; padding: 18px 22px;">
+      <p style="margin: 0; font-size: 15px; line-height: 2;"><b>鏡の向こうKIN：KIN${ks}</b>（${sealOf(ks).name}・音${toneOf(ks)}）<br><span class="muted" style="font-size: 14px;">あなたのKINと足すと261になるKIN。ツォルキン（260日の表）で、ちょうど鏡に映したような場所にあります。</span></p>
+    </div>
+    <ul class="facts" style="margin-top: 22px; max-width: 760px;">${['guide', 'ruiji', 'hantai', 'shinpi'].map(x => `<li style="display:block"><b>${REL[x][0]}</b>　<span class="muted">${REL[x][1]}</span></li>`).join('')}</ul>
+    <p class="note muted" style="margin-top: 14px;">ここでは、神秘KINをあなたと同じ音で出しています。流派によっては、神秘KINを鏡の向こうKIN（足して261）と同じものとして扱うこともあります。</p>`;
 }
 const ro = new ResizeObserver(draw); ro.observe(svg);
 birthEl.addEventListener('input', () => { calc(); relation(); }); baseEl.addEventListener('input', () => { calc(); relation(); });
-$('birth2').addEventListener('input', relation); $('name2').addEventListener('input', relation);
 $('copy').addEventListener('click', async () => {
   if (!st) return;
   const txt = ['年齢\t誕生日\tKIN\t年回りの紋章\t音\tウェイブスペル'].concat(rows.map(r => `${r.a}歳\t${fmt(r.bd)}\tKIN${r.k}\t${sealOf(r.k).name}\t音${toneOf(r.k)}（${TONE[toneOf(r.k) - 1]}）\t${wsOf(r.k).name}`)).join('\n');
