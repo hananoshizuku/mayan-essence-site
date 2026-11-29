@@ -87,6 +87,17 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
     <p class="note muted" style="margin-top: 24px;">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。年回りのKINは、毎年の誕生日から次の誕生日の前日までの1年間のKINです。音のキーワードは、このサイトの紋章診断と同じものを年の流れに当てはめています。紋章名をクリックすると、その紋章のエッセンスのページが開きます。</p>
   </section>
 
+  <section id="kankei" style="padding: 24px 0 56px;">
+    <span class="kicker">ふたりの関係性</span>
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">あの人とは、どんな関係？</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">上に入れた生年月日の方（あなた）と、もうひとりの生年月日をくらべます。太陽の紋章どうしの関係（類似・反対・神秘・ガイド）と、KIN・音・色・ウェイブスペルの重なりを見ています。</p>
+    <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: end; margin-top: 24px;">
+      <div class="field" style="margin: 0; flex: 0 1 220px;"><label for="name2">相手の呼び名（なくても可）</label><input class="input" type="text" id="name2" maxlength="20" placeholder="例：夫、Aさん"></div>
+      <div class="field" style="margin: 0; flex: 0 1 220px;"><label for="birth2">相手の生年月日</label><input class="input" type="date" id="birth2" min="1900-01-01" max="2100-12-31"></div>
+    </div>
+    <div id="rel" style="margin-top: 28px;"></div>
+  </section>
+
   <footer style="padding: 40px 0 56px; font-size: 13px; line-height: 2;" class="muted">
     マヤンエッセンス — <a href="https://hananoshizuku.jp/" target="_blank" rel="noopener">花のしずく</a>のフラワーエッセンスブレンド
   </footer>
@@ -174,8 +185,58 @@ function draw() {
   s += `<text x="${cx}" y="${cy + 62}" text-anchor="middle" font-size="13" fill="${mute}">13年サイクルの${t}年目</text>`;
   svg.innerHTML = s;
 }
+// ---- ふたりの関係性 ----
+const GUIDE = [0, 12, 4, 16, 8]; // 音1,6,11=同じ / 2,7,12=+12 / 3,8,13=+4 / 4,9=-4 / 5,10=-8
+const oracle = k => { const s = mod(k - 1, 20), t = toneOf(k); return {
+  self: DATA[s], ruiji: DATA[mod(17 - s, 20)], hantai: DATA[mod(s + 10, 20)], shinpi: DATA[mod(19 - s, 20)], guide: DATA[mod(s + GUIDE[(t - 1) % 5], 20)] }; };
+const REL = {
+  same: ['同じ紋章', '同じキャラクターを選んできた者どうし。感じ方や大事にしたいものが近く、分かり合いやすい一方、似ているからこそ同じところでつまずくことも。'],
+  ruiji: ['類似（パートナー）', '性質の近い、友だち・仲間のような関係。いっしょにいて自然体でいられ、背中を押し合えます。'],
+  hantai: ['反対（チャレンジ）', '見ている方向がちがう、刺激し合う関係。ぶつかることもありますが、自分にない視点をくれる、視野を広げ合える相手です。'],
+  shinpi: ['神秘', '表には見えにくい、深いところでつながる関係。言葉にしなくても通じ合うような、隠れた力をくれる相手です。'],
+  guide: ['ガイド', '導き手になる関係。相手のふるまいや言葉が、その人の進む道のヒントになります。']
+};
+const relList = (ka, kb, na, nb) => {
+  const oa = oracle(ka), ob = oracle(kb), sb = sealOf(kb), out = [];
+  if (ka === kb) out.push(['同じKIN', 'KINまで同じ。260通りの中で同じ日のエネルギーを持つ、鏡のような存在です。']);
+  if (ka + kb === 261) out.push(['神秘KIN（KINの合計が261）', 'KINを足すと261になる、神秘の関係のなかでも特に深いとされる組み合わせです。']);
+  for (const key of ['same', 'ruiji', 'hantai', 'shinpi']) {
+    const target = key === 'same' ? oa.self : oa[key];
+    if (target.no === sb.no) out.push([REL[key][0], REL[key][1]]);
+  }
+  if (oa.guide.no === sb.no && ka !== kb) out.push([`ガイド（${nb}は${na}のガイドの紋章）`, REL.guide[1]]);
+  if (ob.guide.no === oa.self.no && ka !== kb) out.push([`ガイド（${na}は${nb}のガイドの紋章）`, REL.guide[1]]);
+  const extra = [];
+  if (toneOf(ka) === toneOf(kb)) extra.push(`音が同じ（音${toneOf(ka)}）`);
+  if (oa.self.c === sb.c && oa.self.no !== sb.no) extra.push(`紋章の色が同じ（${(COLORS[sb.c] || {}).label || ''}）`);
+  if (wsOf(ka).no === wsOf(kb).no) extra.push(`ウェイブスペル（魂の紋章）が同じ（${wsOf(ka).name}）`);
+  return { out, extra, oa, ob };
+};
+const oracleRow = (o, who) => `<div class="card" style="padding: 18px 20px;"><h3 style="font-size: 17px; margin-bottom: 10px;">${who}の紋章の関係</h3><ul class="facts" style="margin: 0;">${
+  [['本人', o.self], ['類似', o.ruiji], ['反対', o.hantai], ['神秘', o.shinpi], ['ガイド', o.guide]].map(([l, s]) => `<li><span>${l}</span><b>${chip(s)}</b></li>`).join('')}</ul></div>`;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function relation() {
+  const box = $('rel'), b2 = parse($('birth2').value);
+  if (!st) { box.innerHTML = '<p class="muted">まず上で、あなたの生年月日を入れてください。</p>'; return; }
+  if (!b2) { box.innerHTML = '<p class="muted">相手の生年月日を入れると、ここに関係性が出ます。</p>'; return; }
+  const r2 = window.calcKin(b2.y, b2.m, b2.d); if (!r2) return;
+  const nb = esc($('name2').value.trim() || '相手'), na = 'あなた', ka = st.bk, kb = r2.kin;
+  const { out, extra, oa, ob } = relList(ka, kb, na, nb);
+  let age2 = 0; { const t = new Date(), base = parse(baseEl.value) || { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() }; age2 = base.y - b2.y; if (base.m < b2.m || (base.m === b2.m && base.d < b2.d)) age2--; }
+  const yk2 = mod(kb - 1 + 105 * Math.max(age2, 0), 260) + 1;
+  let h = `<div class="card elev-sm" style="padding: 24px;">
+    <p style="margin: 0; font-size: 15px; line-height: 2;">${na}：<b>KIN${ka}</b> ${chip(sealOf(ka))}・音${toneOf(ka)}　／　${nb}：<b>KIN${kb}</b> ${chip(sealOf(kb))}・音${toneOf(kb)}</p>`;
+  if (out.length) h += out.map(([t, d]) => `<div style="margin-top: 18px; background: var(--color-accent-100); border-radius: var(--radius-lg); padding: 16px 20px;"><h3 style="font-size: 18px;">${t}</h3><p style="margin: 8px 0 0; font-size: 14.5px; line-height: 2;" class="muted">${d}</p></div>`).join('');
+  else h += `<p style="margin: 18px 0 0; font-size: 14.5px; line-height: 2;" class="muted">太陽の紋章どうしには、類似・反対・神秘・ガイドの関係はありません。関係に名前がつかないぶん、おたがいを先入観なく見られる組み合わせです。</p>`;
+  if (extra.length) h += `<p style="margin: 18px 0 0; font-size: 15px; line-height: 2;">重なっているところ：${extra.join('、')}</p>`;
+  if (age2 >= 0 && st.age >= 0) h += `<p style="margin: 12px 0 0; font-size: 15px; line-height: 2;">いまの13年サイクル：${na}は<b>${toneOf(st.yk(st.age))}年目</b>、${nb}は<b>${toneOf(yk2)}年目</b>（年回り KIN${yk2} ${chip(sealOf(yk2))}）</p>`;
+  h += `</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin-top: 20px;">${oracleRow(oa, na)}${oracleRow(ob, nb)}</div>
+    <p class="note muted" style="margin-top: 16px;">関係の見方は流派によって少しずつちがいます。ここでは、ドリームスペルの「類似・反対・神秘・ガイド」の考え方で、太陽の紋章どうしをくらべています。</p>`;
+  box.innerHTML = h;
+}
 const ro = new ResizeObserver(draw); ro.observe(svg);
-birthEl.addEventListener('input', calc); baseEl.addEventListener('input', calc);
+birthEl.addEventListener('input', () => { calc(); relation(); }); baseEl.addEventListener('input', () => { calc(); relation(); });
+$('birth2').addEventListener('input', relation); $('name2').addEventListener('input', relation);
 $('copy').addEventListener('click', async () => {
   if (!st) return;
   const txt = ['年齢\t誕生日\tKIN\t年回りの紋章\t音\tウェイブスペル'].concat(rows.map(r => `${r.a}歳\t${fmt(r.bd)}\tKIN${r.k}\t${sealOf(r.k).name}\t音${toneOf(r.k)}（${TONE[toneOf(r.k) - 1]}）\t${wsOf(r.k).name}`)).join('\n');
@@ -183,7 +244,7 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(txt); btn.textContent = 'コピーしました'; } catch (e) { btn.textContent = 'コピーできませんでした'; }
   setTimeout(() => btn.textContent = '表をテキストでコピー', 1800);
 });
-calc();
+calc(); relation();
 }
 </script>
 </body>
