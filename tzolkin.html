@@ -38,6 +38,8 @@ h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700
 .c.sel::after { border: 3px solid #201e1d; }
 .c.black.sel::after { border-color: #fff; }
 .c.rel { box-shadow: inset 0 0 0 3px var(--color-accent-2-600); }
+.rtag { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--color-accent-2-800); background: var(--color-accent-2-100); border-radius: 4px; padding: 0 4px; }
+.rtag:empty { display: none; }
 .c .tag { position: absolute; top: 2px; right: 3px; font-size: 10px; font-weight: 700; color: var(--color-accent-2-800); background: #fffc; border-radius: 3px; padding: 0 2px; }
 .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; margin: 16px 0 0; padding: 0; list-style: none; }
@@ -59,6 +61,7 @@ h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700
   <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
   <a href="index.dc.html#monshou">20の紋章</a>
 <a href="cycle13.html#oto">13の音</a>
+<a href="kankei.html">紋章の関係</a>
   <a href="index.dc.html#shindan">紋章診断</a>
   <a href="cycle13.html">13年サイクル・年回り</a>
   <a href="tzolkin.html" aria-current="page">ツォルキン表</a>
@@ -95,7 +98,7 @@ h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700
   </section>
 
   <section style="padding: 0 0 56px;">
-    <p class="note muted">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。「関係するKINを表に表示する」にチェックを入れると、選んだKINから見た関係のマスに印（ガ＝ガイド、類＝類似、反＝反対、神＝神秘、鏡＝鏡の向こう）がつきます。紋章名を押すと、その紋章のエッセンスのページが開きます。</p>
+    <p class="note muted">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。「関係するKINを表に表示する」にチェックを入れると、選んだKINから見た関係のマスに印がつきます。ガイド・類似・反対・神秘は紋章どうしの関係なので、左の紋章名に「ガ・類・反・神」と出ます。鏡の向こうKINと絶対反対KINはマスに「鏡・絶反」と出ます。紋章名を押すと、その紋章のエッセンスのページが開きます。</p>
   </section>
 
   <footer style="padding: 40px 0 56px; font-size: 13px; line-height: 2;" class="muted">
@@ -115,8 +118,8 @@ const wsOf = k => DATA[mod(k - toneOf(k), 20)];
 const col = s => COLORS[s.c] || {};
 const kinFrom = (s, t) => { for (let k = 1; k <= 260; k++) if (mod(k - 1, 20) === s && toneOf(k) === t) return k; return 0; };
 const rel = k => { const s = mod(k - 1, 20), t = toneOf(k); return {
-  guide: kinFrom(mod(s + GUIDE[(t - 1) % 5], 20), t), ruiji: kinFrom(mod(17 - s, 20), t), hantai: mod(k + 129, 260) + 1, shinpi: kinFrom(mod(19 - s, 20), t), kagami: 261 - k }; };
-const TAG = { guide: 'ガ', ruiji: '類', hantai: '反', shinpi: '神', kagami: '鏡' };
+  guide: kinFrom(mod(s + GUIDE[(t - 1) % 5], 20), t), ruiji: kinFrom(mod(17 - s, 20), t), hantai: mod(k + 129, 260) + 1, shinpi: kinFrom(mod(19 - s, 20), t), kagami: 261 - k, zettai: mod(k + 129, 260) + 1 }; };
+const TAG = { guide: 'ガ', ruiji: '類', hantai: '反', shinpi: '神' };
 const $ = id => document.getElementById(id);
 const parse = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
 const now = new Date(), todayK = window.calcKin(now.getFullYear(), now.getMonth() + 1, now.getDate()).kin;
@@ -135,7 +138,7 @@ let h = '<div class="corner"></div>';
 for (let c = 1; c <= 13; c++) h += `<div class="hd" title="${c}列目">${num(c, '#201e1d')}</div>`;
 for (let r = 0; r < 20; r++) {
   const s = DATA[r];
-  h += `<a class="sl" href="monshou.dc.html?n=${s.no}"><span class="sq" style="background:${SQ[s.c]};color:${s.c === 'white' || s.c === 'yellow' ? '#201e1d' : '#fff'}">${s.no}</span>${s.name}</a>`;
+  h += `<a class="sl" href="monshou.dc.html?n=${s.no}"><span class="sq" style="background:${SQ[s.c]};color:${s.c === 'white' || s.c === 'yellow' ? '#201e1d' : '#fff'}">${s.no}</span>${s.name}<span class="rtag" data-s="${r}"></span></a>`;
   for (let c = 0; c < 13; c++) {
     const k = c * 20 + r + 1, t = toneOf(k), black = BLACK.has(k);
     h += `<button type="button" class="c${black ? ' black' : ''}" data-k="${k}" style="background:${BG[wsOf(k).c]}" aria-label="KIN${k} ${s.name} 音${t}">${num(t, black ? '#fff' : '#201e1d')}<span>${k}</span><span class="tag"></span></button>`;
@@ -146,7 +149,10 @@ const cells = new Map([...tz.querySelectorAll('.c')].map(b => [+b.dataset.k, b])
 
 function paint() {
   const r = rel(selK), tags = {}, show = $('showRel').checked;
-  if (show) for (const [key, k] of Object.entries(r)) if (k !== selK) tags[k] = (tags[k] ? tags[k] + '・' : '') + TAG[key];
+  const rowTags = {};
+  if (show) { tags[r.kagami] = '鏡'; tags[r.zettai] = (tags[r.zettai] ? tags[r.zettai] + '・' : '') + '絶反';
+    for (const key of ['guide', 'ruiji', 'hantai', 'shinpi']) { const si = mod(r[key] - 1, 20); rowTags[si] = (rowTags[si] ? rowTags[si] + '・' : '') + TAG[key]; } }
+  tz.querySelectorAll('.rtag').forEach(e => { e.textContent = rowTags[+e.dataset.s] ? rowTags[+e.dataset.s] : ''; });
   cells.forEach((b, k) => {
     b.classList.toggle('today', k === todayK);
     b.classList.toggle('me', k === meK);
@@ -161,12 +167,14 @@ function paint() {
     <ul class="facts">
       <li><span>太陽の紋章</span><b>${link(selK)}</b></li>
       <li><span>ウェイブスペル</span><b><a href="monshou.dc.html?n=${wsOf(selK).no}"><span class="dot" style="display:inline-block;vertical-align:-1px;background:${col(wsOf(selK)).accent}"></span> ${wsOf(selK).name}</a></b></li>
-      <li><span>ガイド</span><b>${link(r.guide)} KIN${r.guide}</b></li>
-      <li><span>類似</span><b>${link(r.ruiji)} KIN${r.ruiji}</b></li>
-      <li><span>反対</span><b>${link(r.hantai)} KIN${r.hantai}</b></li>
-      <li><span>神秘</span><b>${link(r.shinpi)} KIN${r.shinpi}</b></li>
-      <li><span>鏡の向こう</span><b>${link(r.kagami)} KIN${r.kagami}</b></li>
-    </ul>`;
+      <li><span>ガイド</span><b>${link(r.guide)}</b></li>
+      <li><span>類似</span><b>${link(r.ruiji)}</b></li>
+      <li><span>反対</span><b>${link(r.hantai)}</b></li>
+      <li><span>神秘</span><b>${link(r.shinpi)}</b></li>
+      <li><span>鏡の向こうKIN</span><b>${link(r.kagami)} KIN${r.kagami}</b></li>
+      <li><span>絶対反対KIN</span><b>${link(r.zettai)} KIN${r.zettai}</b></li>
+    </ul>
+    <p style="margin:12px 0 0;font-size:14px;"><a href="kankei.html">関係について、くわしく →</a></p>`;
 }
 function setMe() {
   const b = parse($('birth').value);

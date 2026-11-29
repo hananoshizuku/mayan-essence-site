@@ -68,6 +68,7 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
   <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
   <a href="index.dc.html#monshou">20の紋章</a>
 <a href="cycle13.html#oto">13の音</a>
+<a href="kankei.html">紋章の関係</a>
   <a href="index.dc.html#shindan">紋章診断</a>
   <a href="cycle13.html" aria-current="page">13年サイクル・年回り</a>
   <a href="tzolkin.html">ツォルキン表</a>
@@ -120,7 +121,7 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
   <section id="kankei" style="padding: 24px 0 56px;">
     <span class="kicker">紋章の関係（相関KIN）</span>
     <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">あなたのKINと関係の深い紋章</h2>
-    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">上に入れた生年月日のKINから、ガイド・類似・反対・神秘の紋章と、鏡の向こうKINを出しています。ガイド・類似・反対のKINは、あなたと同じ音のKINです。</p>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">上に入れた生年月日のKINから、ガイド・類似・反対・神秘の紋章と、鏡の向こうKIN・絶対反対KINを出しています。</p>
     <div id="rel" style="margin-top: 28px;"></div>
   </section>
 
@@ -220,9 +221,9 @@ const REL = {
   hantai: ['反対KIN', '見ている方向がちがう、刺激をくれる相手。自分にない視点で視野を広げてくれます。'],
   shinpi: ['神秘KIN', '表からは見えにくい、深いところでつながる関係。隠れた力を引き出してくれます。']
 };
-const card = (key, k, sub) => { const sl = sealOf(k), c = COLORS[sl.c] || {};
+const card = (key, k, sub, kinLine = true) => { const sl = sealOf(k), c = COLORS[sl.c] || {};
   return `<a href="monshou.dc.html?n=${sl.no}" class="rc" style="background:${c.bg || 'var(--color-neutral-100)'};border-top:6px solid ${c.accent || 'var(--color-accent)'}">
-    <span class="rl" style="color:${c.deep || 'inherit'}">${key}</span><b class="rn">${sl.name}</b><span class="rk">KIN${k}・音${toneOf(k)}</span>${sub ? `<span class="rd">${sub}</span>` : ''}</a>`; };
+    <span class="rl" style="color:${c.deep || 'inherit'}">${key}</span><b class="rn">${sl.name}</b>${kinLine ? `<span class="rk">KIN${k}・音${toneOf(k)}</span>` : ''}${sub ? `<span class="rd">${sub}</span>` : ''}</a>`; };
 function relation() {
   const box = $('rel');
   if (!st) { box.innerHTML = '<p class="muted">上で生年月日を入れると、ここに出ます。</p>'; return; }
@@ -230,17 +231,18 @@ function relation() {
   const kg = kinFrom(mod(s + GUIDE[(t - 1) % 5], 20), t), kr = kinFrom(mod(17 - s, 20), t), kh = mod(k - 1 + 130, 260) + 1, ks = 261 - k;
   const ksT = kinFrom(mod(19 - s, 20), t);
   box.innerHTML = `<div class="cross">
-      <div style="grid-area:g">${card(REL.guide[0], kg, kg === k ? '自分自身がガイド' : '')}</div>
-      <div style="grid-area:h">${card(REL.hantai[0], kh)}</div>
+      <div style="grid-area:g">${card('ガイド', kg, kg === k ? '自分自身がガイド' : '', false)}</div>
+      <div style="grid-area:h">${card('反対', kh, '', false)}</div>
       <div style="grid-area:c">${card('あなた（太陽の紋章）', k, `ウェイブスペル：${wsOf(k).name}`)}</div>
-      <div style="grid-area:r">${card(REL.ruiji[0], kr)}</div>
-      <div style="grid-area:s">${card(REL.shinpi[0], ksT)}</div>
+      <div style="grid-area:r">${card('類似', kr, '', false)}</div>
+      <div style="grid-area:s">${card('神秘', ksT, '', false)}</div>
     </div>
-    <div class="card" style="margin-top: 22px; padding: 18px 22px;">
-      <p style="margin: 0; font-size: 15px; line-height: 2;"><b>鏡の向こうKIN：KIN${ks}</b>（${sealOf(ks).name}・音${toneOf(ks)}）<br><span class="muted" style="font-size: 14px;">あなたのKINと足すと261になるKIN。ツォルキン（260日の表）で、ちょうど鏡に映したような場所にあります。</span></p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px;max-width:760px;">
+      <div class="card" style="padding: 18px 22px;"><p style="margin: 0; font-size: 15px; line-height: 2;"><b>鏡の向こうKIN：KIN${ks}</b><br>${sealOf(ks).name}・音${toneOf(ks)}<br><span class="muted" style="font-size: 14px;">261からあなたのKINを引いたKIN。</span></p></div>
+      <div class="card" style="padding: 18px 22px;"><p style="margin: 0; font-size: 15px; line-height: 2;"><b>絶対反対KIN：KIN${kh}</b><br>${sealOf(kh).name}・音${toneOf(kh)}<br><span class="muted" style="font-size: 14px;">あなたのKINに130を足した（引いた）KIN。</span></p></div>
     </div>
     <ul class="facts" style="margin-top: 22px; max-width: 760px;">${['guide', 'ruiji', 'hantai', 'shinpi'].map(x => `<li style="display:block"><b>${REL[x][0]}</b>　<span class="muted">${REL[x][1]}</span></li>`).join('')}</ul>
-    <p class="note muted" style="margin-top: 14px;">ここでは、神秘KINをあなたと同じ音で出しています。流派によっては、神秘KINを鏡の向こうKIN（足して261）と同じものとして扱うこともあります。</p>`;
+    <p style="margin-top: 14px; font-size: 15px;"><a href="kankei.html">それぞれの関係について、くわしくはこちら →</a></p>`;
 }
 // ---- 年を読む ----
 const TNAME = ['磁気','月','電気','自己存在','倍音','律動','共振','銀河','太陽','惑星','スペクトル','水晶','宇宙'];
@@ -253,6 +255,7 @@ const relTo = (x, b) => {
   if (x === b) out.push(['あなたと同じKIN', '生まれた日とまったく同じエネルギーが巡ってきます。']);
   else if (sx === sb) out.push(['あなたと同じ紋章', '同じキャラクターの紋章です。']);
   if (x === 261 - b) out.push(['あなたの鏡の向こうKIN', '足すと261になる、鏡に映したような関係のKINです。']);
+  if (x === mod(b + 129, 260) + 1) out.push(['あなたの絶対反対KIN', '130はなれた、音が同じで紋章が反対のKINです。']);
   if (sx === mod(sb + GUIDE[(tb - 1) % 5], 20) && sx !== sb) out.push(['あなたのガイドの紋章', REL.guide[1]]);
   if (sx === mod(17 - sb, 20)) out.push(['あなたの類似の紋章', REL.ruiji[1]]);
   if (sx === mod(sb + 10, 20)) out.push(['あなたの反対の紋章', REL.hantai[1]]);
@@ -336,11 +339,11 @@ function nen() {
   h += toneCard(t, `この1年の年回りの音（13年サイクルの${t}年目）`, true);
   h += `<h3 style="font-size:19px;margin:30px 0 14px;">この1年を支える紋章</h3>
     <div class="cross">
-      <div style="grid-area:g">${card(REL.guide[0], kg, kg === k ? '年回りの紋章そのものがガイド' : '')}</div>
-      <div style="grid-area:h">${card(REL.hantai[0], kh)}</div>
+      <div style="grid-area:g">${card('ガイド', kg, kg === k ? '年回りの紋章そのものがガイド' : '', false)}</div>
+      <div style="grid-area:h">${card('反対', kh, '', false)}</div>
       <div style="grid-area:c">${card(`${a}歳の年回り`, k, `ウェイブスペル：${wsOf(k).name}`)}</div>
-      <div style="grid-area:r">${card(REL.ruiji[0], kr)}</div>
-      <div style="grid-area:s">${card(REL.shinpi[0], ks)}</div>
+      <div style="grid-area:r">${card('類似', kr, '', false)}</div>
+      <div style="grid-area:s">${card('神秘', ks, '', false)}</div>
     </div>`;
   box.innerHTML = h;
 }

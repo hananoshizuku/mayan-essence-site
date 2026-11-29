@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紋章の関係 — マヤンエッセンス</title>
+<link rel="stylesheet" href="_ds/organic-83d68ea2-b13d-468d-bf8d-c446c9904375/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<script src="./monshou-data.js"></script>
+<style>
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: 'Zen Maru Gothic', var(--font-body); text-wrap: pretty; overflow-x: clip; }
+* { box-sizing: border-box; min-width: 0; }
+a { color: var(--color-accent-700); }
+h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700; margin: 0; }
+.nav { flex-wrap: wrap; gap: 6px 18px; }
+.nav a { text-decoration: none; color: var(--color-text); white-space: nowrap; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+.kicker { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--color-accent-700); margin-bottom: 18px; }
+.muted { color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--color-surface); text-decoration: none; color: var(--color-text); font-size: 14.5px; }
+.toc a:hover { background: var(--color-accent-100); }
+.field .input { width: 100%; min-height: 44px; font-size: 16px; font-family: inherit; }
+.cross { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". g ." "h c r" ". s ."; gap: 14px; max-width: 760px; }
+.rc { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: var(--radius-md); text-decoration: none; color: var(--color-text); height: 100%; }
+.rc:hover { color: var(--color-text); filter: brightness(0.97); }
+.rl { font-size: 12.5px; letter-spacing: 0.06em; }
+.rn { font-size: 18px; line-height: 1.4; }
+.rk { font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; max-width: 760px; }
+.rel { padding: 24px; margin-top: 20px; scroll-margin-top: 20px; }
+.rel h3 { font-size: 22px; line-height: 1.4; }
+.rel dl { margin: 14px 0 0; display: grid; gap: 10px; }
+.rel dt { font-weight: 700; font-size: 15px; }
+.rel dd { margin: 2px 0 0; font-size: 15px; line-height: 2; }
+.formula { display: inline-block; background: var(--color-accent-100); border-radius: 8px; padding: 2px 10px; font-weight: 700; }
+.mine { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--color-accent-2-100); font-size: 14.5px; line-height: 1.9; }
+.mine:empty { display: none; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--color-divider); text-align: left; }
+th { font-weight: 500; font-size: 13px; color: color-mix(in srgb, var(--color-text) 62%, transparent); background: var(--color-surface); }
+tr.now td { background: var(--color-accent-100); font-weight: 700; }
+.chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; color: inherit; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
+.scroll { overflow-x: auto; }
+@media (max-width: 600px) { .cross { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "c c" "g r" "h s"; } table { font-size: 13.5px; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
+  <a href="index.dc.html#monshou">20の紋章</a>
+  <a href="cycle13.html#oto">13の音</a>
+  <a href="kankei.html" aria-current="page">紋章の関係</a>
+  <a href="index.dc.html#shindan">紋章診断</a>
+  <a href="cycle13.html">13年サイクル・年回り</a>
+  <a href="tzolkin.html">ツォルキン表</a>
+  <a href="index.dc.html#faq">よくある質問</a>
+  <a href="toriatsukai.dc.html">お取り扱い</a>
+</nav>
+<div class="wrap">
+  <section style="padding: 72px 0 32px;">
+    <span class="kicker">紋章の関係（相関KIN）</span>
+    <h1 style="font-size: clamp(30px, 4.4vw, 46px); line-height: 1.35;">あなたのKINと、関係の深い紋章・KIN</h1>
+    <p class="muted" style="font-size: 16px; line-height: 2.1; max-width: 42em; margin: 22px 0 0;">マヤ暦では、自分のKINから「ガイド・類似・反対・神秘」という4つの紋章と、「鏡の向こうKIN・絶対反対KIN」という2つのKINを出すことができます。どれも、あなたというキャラクターを支えたり、気づきをくれたりする関係です。</p>
+    <ul class="toc">
+      <li><a href="#guide">ガイド</a></li><li><a href="#ruiji">類似</a></li><li><a href="#hantai">反対</a></li><li><a href="#shinpi">神秘</a></li><li><a href="#kagami">鏡の向こうKIN</a></li><li><a href="#zettai">絶対反対KIN</a></li><li><a href="#hayami">早見表</a></li>
+    </ul>
+  </section>
+
+  <section style="padding: 16px 0 40px;">
+    <div class="card elev-sm" style="padding: 24px;">
+      <h2 style="font-size: 22px;">あなたの関係を出してみる</h2>
+      <div class="field" style="margin: 14px 0 0; max-width: 260px;"><label for="birth" style="display:block;font-weight:500;margin-bottom:6px;">生年月日</label><input class="input" type="date" id="birth" min="1900-01-01" max="2100-12-31"></div>
+      <div id="out" style="margin-top: 22px;"></div>
+    </div>
+  </section>
+
+  <section style="padding: 0 0 40px;">
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">4つの紋章の関係</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 12px 0 0;">ガイド・類似・反対・神秘は「紋章どうし」の関係です。自分の太陽の紋章を真ん中に置くと、上にガイド、右に類似、左に反対、下に神秘が並ぶ十字の形になります。</p>
+
+    <article class="card rel" id="guide">
+      <h3>ガイド — 導いてくれる紋章</h3>
+      <dl>
+        <div><dt>どんな関係？</dt><dd class="muted">人生の方向を指し示してくれる、先生や先輩のような存在。この紋章の人の言葉や生き方が、進む道のヒントになります。困ったときは、ガイドの紋章のキーワードを意識してみるのもおすすめです。</dd></div>
+        <div><dt>出し方</dt><dd class="muted">ガイドだけは、自分の「音」によって決まります。<br>音1・6・11 → 自分と同じ紋章<br>音2・7・12 → 紋章の番号に12を足す<br>音3・8・13 → 紋章の番号に4を足す<br>音4・9 → 紋章の番号から4を引く<br>音5・10 → 紋章の番号に8を足す<br>（20を超えたら20を引き、0以下なら20を足します。ガイドの紋章は、いつも自分と同じ色になります）</dd></div>
+      </dl>
+      <div class="mine" data-k="guide"></div>
+    </article>
+
+    <article class="card rel" id="ruiji">
+      <h3>類似 — 似た者どうしの紋章</h3>
+      <dl>
+        <div><dt>どんな関係？</dt><dd class="muted">性質が似ていて、横に並んで歩く友だち・仲間・パートナーのような関係。いっしょにいて自然体でいられ、言わなくても分かり合いやすい相手です。</dd></div>
+        <div><dt>出し方</dt><dd class="muted">紋章の番号を足すと <span class="formula">19</span> になる組み合わせ（黄色い太陽は20を0として数えます）。たとえば赤い龍（1）と白い鏡（18）。</dd></div>
+      </dl>
+      <div class="mine" data-k="ruiji"></div>
+    </article>
+
+    <article class="card rel" id="hantai">
+      <h3>反対 — 視野を広げてくれる紋章</h3>
+      <dl>
+        <div><dt>どんな関係？</dt><dd class="muted">背中合わせのように、見ている方向がちがう関係。ぶつかることもありますが、自分には見えない景色を教えてくれ、視野を広げてくれる相手です。</dd></div>
+        <div><dt>出し方</dt><dd class="muted">紋章の番号に <span class="formula">10</span> を足す（20を超えたら20を引く）。たとえば赤い龍（1）と青い猿（11）。</dd></div>
+      </dl>
+      <div class="mine" data-k="hantai"></div>
+    </article>
+
+    <article class="card rel" id="shinpi">
+      <h3>神秘 — 深いところでつながる紋章</h3>
+      <dl>
+        <div><dt>どんな関係？</dt><dd class="muted">向かい合うように、表には見えにくい深いところでつながる関係。惹かれ合ったり、自分の隠れた力を引き出してくれたりする相手です。</dd></div>
+        <div><dt>出し方</dt><dd class="muted">紋章の番号を足すと <span class="formula">21</span> になる組み合わせ。たとえば赤い龍（1）と黄色い太陽（20）。</dd></div>
+      </dl>
+      <div class="mine" data-k="shinpi"></div>
+    </article>
+  </section>
+
+  <section style="padding: 0 0 40px;">
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">260の中でひとつだけのKIN</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 12px 0 0;">鏡の向こうKINと絶対反対KINは、紋章ではなく「KIN番号」で決まる関係です。260のKINの中に、それぞれたったひとつしかありません。</p>
+
+    <article class="card rel" id="kagami">
+      <h3>鏡の向こうKIN — もうひとりの自分</h3>
+      <dl>
+        <div><dt>どんな関係？</dt><dd class="muted">鏡に映したもうひとりの自分のような存在。本当の自分を思い出させてくれる相手とされます。紋章はおたがいに「神秘」の関係、音は足すと14になり、足りないところを補い合います。黒KINの人の鏡の向こうKINも、黒KINです。</dd></div>
+        <div><dt>出し方</dt><dd class="muted"><span class="formula">261 − 自分のKIN</span><br>ツォルキン表のまんなか（KIN130とKIN131の間）をはさんで、ちょうど対角の位置にあります。たとえばKIN1の鏡の向こうはKIN260。</dd></div>
+      </dl>
+      <div class="mine" data-k="kagami"></div>
+    </article>
+
+    <article class="card rel" id="zettai">
+      <h3>絶対反対KIN — いちばんの学びをくれる相手</h3>
+      <dl>
+        <div><dt>どんな関係？</dt><dd class="muted">自分とは正反対の性質を持つ、最大の学びの相手。自分には見えない景色を見せてくれます。音は自分と同じで、紋章は「反対」の関係です。13年サイクル（年回り）では、26歳と78歳の年が絶対反対KINの年になります。</dd></div>
+        <div><dt>出し方</dt><dd class="muted">自分のKINが130以下なら <span class="formula">自分のKIN ＋ 130</span>、131以上なら <span class="formula">自分のKIN − 130</span><br>たとえばKIN33の絶対反対はKIN163。</dd></div>
+      </dl>
+      <div class="mine" data-k="zettai"></div>
+    </article>
+  </section>
+
+  <section id="hayami" style="padding: 0 0 56px; scroll-margin-top: 20px;">
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">早見表（類似・反対・神秘）</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; margin: 12px 0 18px;">ガイドは音によって変わるので、上の「ガイド」の出し方を見てください。生年月日を入れると、あなたの紋章の行に色がつきます。</p>
+    <div class="scroll" id="table"></div>
+  </section>
+
+  <footer style="padding: 40px 0 56px; font-size: 13px; line-height: 2;" class="muted">
+    マヤンエッセンス — <a href="https://hananoshizuku.jp/" target="_blank" rel="noopener">花のしずく</a>のフラワーエッセンスブレンド
+  </footer>
+</div>
+
+<script>
+{
+const DATA = window.MONSHOU_DATA, COLORS = window.SEAL_COLORS;
+const GUIDE = [0, 12, 4, 16, 8];
+const mod = (a, n) => ((a % n) + n) % n;
+const sealOf = k => DATA[mod(k - 1, 20)];
+const toneOf = k => mod(k - 1, 13) + 1;
+const wsOf = k => DATA[mod(k - toneOf(k), 20)];
+const col = s => COLORS[s.c] || {};
+const $ = id => document.getElementById(id);
+const parse = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
+const chip = s => `<a class="chip" href="monshou.dc.html?n=${s.no}"><span class="dot" style="background:${col(s).accent}"></span>${s.name}</a>`;
+const rel = k => { const s = mod(k - 1, 20), t = toneOf(k); return {
+  guide: DATA[mod(s + GUIDE[(t - 1) % 5], 20)], ruiji: DATA[mod(17 - s, 20)], hantai: DATA[mod(s + 10, 20)], shinpi: DATA[mod(19 - s, 20)],
+  kagami: 261 - k, zettai: mod(k + 129, 260) + 1 }; };
+const card = (label, s, line) => `<a href="monshou.dc.html?n=${s.no}" class="rc" style="background:${col(s).bg};border-top:6px solid ${col(s).accent}"><span class="rl" style="color:${col(s).deep}">${label}</span><b class="rn">${s.name}</b>${line ? `<span class="rk">${line}</span>` : ''}</a>`;
+try { const v = localStorage.getItem('maya13-birth'); if (v) $('birth').value = v; } catch (e) {}
+
+function table(mySeal) {
+  $('table').innerHTML = `<table><thead><tr><th>太陽の紋章</th><th>類似</th><th>反対</th><th>神秘</th></tr></thead><tbody>${DATA.map((s, i) =>
+    `<tr class="${mySeal === i ? 'now' : ''}"><td>${s.no}. ${chip(s)}</td><td>${chip(DATA[mod(17 - i, 20)])}</td><td>${chip(DATA[mod(i + 10, 20)])}</td><td>${chip(DATA[mod(19 - i, 20)])}</td></tr>`).join('')}</tbody></table>`;
+}
+function render() {
+  const b = parse($('birth').value), out = $('out');
+  document.querySelectorAll('.mine').forEach(e => e.innerHTML = '');
+  if (!b) { out.innerHTML = '<p class="muted" style="margin:0">生年月日を入れると、あなたのガイド・類似・反対・神秘の紋章と、鏡の向こうKIN・絶対反対KINが出ます。</p>'; table(-1); return; }
+  try { localStorage.setItem('maya13-birth', $('birth').value); } catch (e) {}
+  const r0 = window.calcKin(b.y, b.m, b.d); if (!r0) return;
+  const k = r0.kin, s = sealOf(k), t = toneOf(k), r = rel(k);
+  out.innerHTML = `<p style="margin:0 0 16px;font-size:16px;">あなたは <b>KIN${k}</b>　${chip(s)}・音${t}（ウェイブスペル：${wsOf(k).name}）</p>
+    <div class="cross">
+      <div style="grid-area:g">${card('ガイド', r.guide, r.guide.no === s.no ? '自分自身がガイド' : '')}</div>
+      <div style="grid-area:h">${card('反対', r.hantai)}</div>
+      <div style="grid-area:c">${card('あなた（太陽の紋章）', s, `KIN${k}・音${t}`)}</div>
+      <div style="grid-area:r">${card('類似', r.ruiji)}</div>
+      <div style="grid-area:s">${card('神秘', r.shinpi)}</div>
+    </div>
+    <div class="two">
+      ${card('鏡の向こうKIN', sealOf(r.kagami), `KIN${r.kagami}・音${toneOf(r.kagami)}`)}
+      ${card('絶対反対KIN', sealOf(r.zettai), `KIN${r.zettai}・音${toneOf(r.zettai)}`)}
+    </div>`;
+  const mine = {
+    guide: `あなた（音${t}）のガイドは ${chip(r.guide)}${r.guide.no === s.no ? '（自分と同じ紋章）' : ''}`,
+    ruiji: `あなたの類似は ${chip(r.ruiji)}（${s.no % 20} ＋ ${r.ruiji.no % 20} ＝ ${(s.no % 20) + (r.ruiji.no % 20)}）`,
+    hantai: `あなたの反対は ${chip(r.hantai)}`,
+    shinpi: `あなたの神秘は ${chip(r.shinpi)}（${s.no} ＋ ${r.shinpi.no} ＝ 21）`,
+    kagami: `あなたの鏡の向こうKINは 261 − ${k} ＝ <b>KIN${r.kagami}</b>（${chip(sealOf(r.kagami))}・音${toneOf(r.kagami)}）`,
+    zettai: `あなたの絶対反対KINは ${k} ${k <= 130 ? '＋' : '−'} 130 ＝ <b>KIN${r.zettai}</b>（${chip(sealOf(r.zettai))}・音${toneOf(r.zettai)}）`
+  };
+  document.querySelectorAll('.mine').forEach(e => e.innerHTML = mine[e.dataset.k]);
+  table(mod(k - 1, 20));
+}
+$('birth').addEventListener('input', render);
+render();
+}
+</script>
+</body>
+</html>
