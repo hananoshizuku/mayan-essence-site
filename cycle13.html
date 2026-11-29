@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13年サイクル — マヤンエッセンス</title>
+<link rel="stylesheet" href="_ds/organic-83d68ea2-b13d-468d-bf8d-c446c9904375/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<script src="./monshou-data.js"></script>
+<style>
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: 'Zen Maru Gothic', var(--font-body); text-wrap: pretty; overflow-x: clip; }
+* { box-sizing: border-box; min-width: 0; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent-600); }
+h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700; margin: 0; }
+.nav { flex-wrap: wrap; gap: 6px 18px; }
+.nav a { text-decoration: none; color: var(--color-text); white-space: nowrap; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+.kicker { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--color-accent-700); margin-bottom: 18px; }
+.muted { color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+.top { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 32px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.field .input { width: 100%; min-height: 44px; font-size: 16px; font-family: inherit; }
+.hint { font-size: 13px; margin: 6px 0 0; }
+.facts { list-style: none; margin: 8px 0 0; padding: 0; }
+.facts li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-divider); font-size: 15px; }
+.facts li span:first-child { color: color-mix(in srgb, var(--color-text) 62%, transparent); }
+.facts b { text-align: right; font-weight: 700; }
+.chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
+.next { margin-top: 16px; font-size: 15px; line-height: 1.9; }
+.fig { position: relative; min-height: 460px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--color-divider); text-align: left; vertical-align: middle; }
+th { font-weight: 500; font-size: 13px; color: color-mix(in srgb, var(--color-text) 62%, transparent); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td a { text-decoration: none; color: inherit; }
+td a:hover { color: var(--color-accent-700); }
+tr.now td { background: var(--color-accent-100); font-weight: 700; }
+tr.cyc td { background: var(--color-surface); font-weight: 700; padding-top: 14px; }
+tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
+.empty { padding: 40px 0; text-align: center; }
+.note { font-size: 14px; line-height: 2; max-width: 48em; }
+@media (max-width: 820px) { .top { grid-template-columns: minmax(0, 1fr); } .fig { min-height: 360px; } }
+@media (prefers-reduced-motion: no-preference) { .pulse { animation: p 2.4s ease-in-out infinite; } @keyframes p { 50% { opacity: .3; } } }
+@media (max-width: 600px) {
+  table { font-size: 13px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; text-align: start; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: color-mix(in srgb, var(--color-text) 62%, transparent); font-weight: 400; }
+  .stack tr.cyc td { padding-inline-start: 0; } .stack tr.cyc td::before { content: none; }
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
+  <a href="index.dc.html#monshou">20の紋章</a>
+  <a href="index.dc.html#shindan">紋章診断</a>
+  <a href="cycle13.html" aria-current="page">13年サイクル</a>
+  <a href="index.dc.html#faq">よくある質問</a>
+  <a href="toriatsukai.dc.html">お取り扱い</a>
+</nav>
+<div class="wrap">
+  <section style="padding: 72px 0 48px;">
+    <span class="kicker">13年サイクル</span>
+    <h1 style="font-size: clamp(30px, 4.4vw, 46px); line-height: 1.35;">いま、13年の何年目にいる？</h1>
+    <p class="muted" style="font-size: 16px; line-height: 2.1; max-width: 42em; margin: 22px 0 0;">マヤ暦では、毎年の誕生日に「年回りのKIN」が巡ってきます。音は1年にひとつずつ進み、13年で音1から13までを一周。52年で、生まれたときのKINに戻ってきます。生年月日を入れると、あなたの年回りが一覧で見られます。</p>
+    <div class="top">
+      <div class="card elev-sm" style="padding: 24px;">
+        <div class="field"><label for="birth">生年月日</label><input class="input" type="date" id="birth" min="1900-01-01" max="2100-12-31"></div>
+        <div class="field"><label for="base">いつの時点で見るか</label><input class="input" type="date" id="base"><p class="hint muted">空欄なら今日。過去や未来の日付も入れられます。</p></div>
+        <ul class="facts" id="facts"></ul>
+        <p class="next" id="next"></p>
+      </div>
+      <div class="fig"><svg id="ring" role="img" aria-label="13年サイクルの輪"></svg></div>
+    </div>
+  </section>
+
+  <section style="padding: 24px 0 56px;">
+    <div class="bar"><h2 style="font-size: 24px;">年回りの一覧（0〜103歳）</h2><button id="copy" type="button" class="btn btn-secondary">表をテキストでコピー</button></div>
+    <div id="tbl"></div>
+    <p class="note muted" style="margin-top: 24px;">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。年回りのKINは、毎年の誕生日から次の誕生日の前日までの1年間のKINです。音のキーワードは、このサイトの紋章診断と同じものを年の流れに当てはめています。紋章名をクリックすると、その紋章のエッセンスのページが開きます。</p>
+  </section>
+
+  <footer style="padding: 40px 0 56px; font-size: 13px; line-height: 2;" class="muted">
+    マヤンエッセンス — <a href="https://hananoshizuku.jp/" target="_blank" rel="noopener">花のしずく</a>のフラワーエッセンスブレンド
+  </footer>
+</div>
+
+<script>
+{
+const TONE = ['決断・はじまり','挑戦・ふたつの心','奉仕・つなぐ','探求・深める','底力・目標','マイペース・対等','調律・バランス','調和・フォロー','意図・広がり','見える化・仕上げ','解放・改革','相談役・分かち合い','超越・熟成'];
+const DATA = window.MONSHOU_DATA, COLORS = window.SEAL_COLORS;
+const mod = (a, n) => ((a % n) + n) % n;
+const sealOf = k => DATA[mod(k - 1, 20)];
+const toneOf = k => mod(k - 1, 13) + 1;
+const wsOf = k => DATA[mod(k - toneOf(k), 20)];
+const col = s => (COLORS[s.c] || {}).accent || 'var(--color-accent)';
+const chip = s => `<a class="chip" href="monshou.dc.html?n=${s.no}"><span class="dot" style="background:${col(s)}"></span>${s.name}</a>`;
+const parse = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
+const fmt = d => `${d.y}/${d.m}/${d.d}`;
+const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const bday = (b, y) => (b.m === 2 && b.d === 29 && !isLeap(y)) ? { y, m: 2, d: 28 } : { y, m: b.m, d: b.d };
+const $ = id => document.getElementById(id);
+const birthEl = $('birth'), baseEl = $('base'), svg = $('ring');
+let st = null, rows = [];
+try { const s = localStorage.getItem('maya13-birth'); if (s) birthEl.value = s; } catch (e) {}
+
+function calc() {
+  const b = parse(birthEl.value);
+  if (!b) { st = null; render(); return; }
+  try { localStorage.setItem('maya13-birth', birthEl.value); } catch (e) {}
+  const t = new Date(), base = parse(baseEl.value) || { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() };
+  let age = base.y - b.y; if (base.m < b.m || (base.m === b.m && base.d < b.d)) age--;
+  const r = window.calcKin(b.y, b.m, b.d); if (!r) { st = null; render(); return; }
+  const bk = r.kin, yk = a => mod(bk - 1 + 105 * a, 260) + 1;
+  st = { b, age, bk, bt: toneOf(bk), yk };
+  rows = []; for (let a = 0; a < 104; a++) rows.push({ a, k: yk(a), bd: bday(b, b.y + a) });
+  render();
+}
+function render() {
+  if (!st) { $('facts').innerHTML = ''; $('next').textContent = ''; $('tbl').innerHTML = '<p class="empty muted">生年月日を入れると、ここに年表が出ます。</p>'; draw(); return; }
+  const { b, age, bk, bt, yk } = st;
+  if (age < 0) { $('facts').innerHTML = '<li><span>見る日付が生年月日より前です</span><b></b></li>'; $('next').textContent = ''; draw(); table(); return; }
+  const k = yk(age), t = toneOf(k), cyc = Math.floor((bt - 1 + age) / 13) + 1;
+  const na = age + ((13 - t) % 13 || 13), nb = bday(b, b.y + na);
+  $('facts').innerHTML = [
+    ['生まれたKIN', `KIN${bk}`], ['太陽の紋章', chip(sealOf(bk))], ['音', `音${bt}`], ['ウェイブスペル', chip(wsOf(bk))],
+    ['いまの年齢', `${age}歳`], ['今年の年回り', `KIN${k}`], ['今年の紋章', chip(sealOf(k))], ['13年サイクル', `${t}年目（音${t}）`], ['今年のキーワード', TONE[t - 1]]
+  ].map(([l, v]) => `<li><span>${l}</span><b>${v}</b></li>`).join('');
+  $('next').innerHTML = `次の音1の年（新しい13年のはじまり）は <b>${fmt(nb)}</b> の誕生日から、${na}歳の年です。<br><span class="hint muted">生まれてから数えて、第${cyc}の13年の中にいます${bt > 1 ? `（音${bt}生まれなので、最初の13年は途中から始まります）` : ''}。</span>`;
+  draw(); table();
+}
+function table() {
+  const { age, bt } = st;
+  let h = '<table class="stack"><thead><tr><th class="n">年齢</th><th>誕生日（この日から1年）</th><th class="n">KIN</th><th>年回りの紋章</th><th>音</th><th>ウェイブスペル</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    const t = toneOf(r.k);
+    if (r.a === 0 || t === 1) h += `<tr class="cyc"><td colspan="6">第${Math.floor((bt - 1 + r.a) / 13) + 1}の13年${r.a > 0 && r.a % 52 === 0 ? '　生まれたKINに戻る年' : ''}</td></tr>`;
+    h += `<tr class="${r.a === age ? 'now ' : ''}${t === 1 ? 't1' : ''}"><td class="n" data-l="年齢">${r.a}歳</td><td data-l="誕生日">${fmt(r.bd)}〜</td><td class="n" data-l="KIN">KIN${r.k}</td><td data-l="年回りの紋章">${chip(sealOf(r.k))}</td><td data-l="音">音${t}（${TONE[t - 1]}）</td><td data-l="ウェイブスペル">${chip(wsOf(r.k))}</td></tr>`;
+  });
+  $('tbl').innerHTML = h + '</tbody></table>';
+}
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 46, small = W < 520;
+  const ink = 'var(--color-text)', mute = 'color-mix(in srgb, var(--color-text) 55%, transparent)';
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--color-divider)" stroke-width="2"/>`;
+  const pos = (i, rr) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 13; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+  if (!st || st.age < 0) {
+    for (let i = 0; i < 13; i++) { const [x, y] = pos(i, R); s += `<circle cx="${x}" cy="${y}" r="15" fill="var(--color-surface)"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" fill="${mute}">${i + 1}</text>`; }
+    s += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="16" fill="${mute}">生年月日を入れてください</text>`;
+    svg.innerHTML = s; return;
+  }
+  const { age, yk } = st, k = yk(age), t = toneOf(k), start = age - (t - 1);
+  for (let i = 0; i < 13; i++) {
+    const ag = start + i, kk = ag >= 0 ? yk(ag) : null, on = i === t - 1, done = i < t - 1;
+    const [x, y] = pos(i, R), r = on ? 26 : 17, fill = kk ? col(sealOf(kk)) : 'var(--color-surface)';
+    if (on) s += `<circle class="pulse" cx="${x}" cy="${y}" r="${r + 9}" fill="none" stroke="${fill}" stroke-width="3"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" opacity="${on || done ? 1 : .4}" stroke="color-mix(in srgb, var(--color-text) 20%, transparent)"/>`;
+    const light = kk && (sealOf(kk).c === 'white' || sealOf(kk).c === 'yellow');
+    s += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="${on ? 16 : 13}" font-weight="700" fill="${light || !kk ? '#201e1d' : '#fff'}">${i + 1}</text>`;
+    const [lx, ly] = pos(i, R + (on ? 42 : 31));
+    if (!small || on) s += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="13" fill="${on ? ink : mute}">${ag >= 0 ? ag + '歳' : '—'}</text>`;
+  }
+  s += `<text x="${cx}" y="${cy - 36}" text-anchor="middle" font-size="14" fill="${mute}">${age}歳の年回り</text>`;
+  s += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="${small ? 36 : 46}" font-weight="700" fill="${ink}">KIN${k}</text>`;
+  s += `<text x="${cx}" y="${cy + 40}" text-anchor="middle" font-size="15" fill="${ink}">${sealOf(k).name}・音${t}</text>`;
+  s += `<text x="${cx}" y="${cy + 62}" text-anchor="middle" font-size="13" fill="${mute}">13年サイクルの${t}年目</text>`;
+  svg.innerHTML = s;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+birthEl.addEventListener('input', calc); baseEl.addEventListener('input', calc);
+$('copy').addEventListener('click', async () => {
+  if (!st) return;
+  const txt = ['年齢\t誕生日\tKIN\t年回りの紋章\t音\tウェイブスペル'].concat(rows.map(r => `${r.a}歳\t${fmt(r.bd)}\tKIN${r.k}\t${sealOf(r.k).name}\t音${toneOf(r.k)}（${TONE[toneOf(r.k) - 1]}）\t${wsOf(r.k).name}`)).join('\n');
+  const btn = $('copy');
+  try { await navigator.clipboard.writeText(txt); btn.textContent = 'コピーしました'; } catch (e) { btn.textContent = 'コピーできませんでした'; }
+  setTimeout(() => btn.textContent = '表をテキストでコピー', 1800);
+});
+calc();
+}
+</script>
+</body>
+</html>
