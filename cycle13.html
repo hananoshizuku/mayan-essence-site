@@ -89,6 +89,15 @@ tr.t1 td:first-child { box-shadow: inset 4px 0 0 var(--color-accent); }
     </div>
   </section>
 
+  <section id="oto" style="padding: 24px 0 56px;">
+    <span class="kicker">銀河の音</span>
+    <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;">あなたの音（生まれ持った音）</h2>
+    <p class="muted" style="font-size: 15px; line-height: 2; max-width: 44em; margin: 14px 0 0;">KINには、20の紋章のほかに1〜13の「銀河の音」があります。紋章がキャラクターなら、音はそのキャラクターの動き方・リズム。生まれ持った音は一生変わりません。</p>
+    <div id="otoBox" style="margin-top: 24px;"></div>
+    <h3 style="font-size: 19px; margin: 36px 0 12px;">13の音の一覧</h3>
+    <div id="otoList"></div>
+  </section>
+
   <section id="nen" style="padding: 24px 0 56px;">
     <span class="kicker">年を読む</span>
     <h2 style="font-size: clamp(24px, 3vw, 30px); line-height: 1.5;"><span id="nenTitle">2027</span>年の誕生日からは、どんな1年？</h2>
@@ -265,19 +274,19 @@ const relHtml = (x, b) => { const { out, extra } = relTo(x, b);
   return h; };
 // 13の音（働き・性質・年回りとしての読み）
 const TONE_INFO = [
-  ['統一する', '決めたら迷わず動き、人の先頭に立つ力。', '新しい13年の種をまく年。「これをやる」と心を決めることが、この1年のテーマになります。'],
-  ['分極する', '意志が強く、ぶつかりながらも進んでいく努力家。', 'ふたつの間で揺れたり、壁に出会ったりしやすい年。向き合う課題がはっきり見えてきます。'],
-  ['活性化する', '違う人や物事を結びつけ、食い違いを調整する力。', '人や物事がつながり、動きはじめる年。協力したり、誰かの役に立ったりする中で流れが生まれます。'],
-  ['定義する', '内側を掘り下げ、とことん探究する職人肌。', '形や枠組みを決め、じっくり学び深める年。自分なりのやり方が定まっていきます。'],
-  ['力を与える', 'ふだんは控えめでも、いざというとき底力が出る。', '中心を定め、底力が出てくる年。目標をひとつに絞るほど、力が集まります。'],
-  ['組織する', '冷静でマイペース。全体のバランスをとる力。', '自分のリズムとバランスを整え、土台を組み立てる年。比べず、自分のペースで。'],
-  ['調律する', '情報に敏感で、まわりから情報が集まりやすい。', '13年のまんなか。情報やご縁がたくさん集まり、何を選ぶか（チューニング）がポイントになる年。'],
-  ['調和する', '面倒見がよく、まわりとの調和を大切にする。', '人と響き合い、支え合う年。まわりとの調和の中で、自分の役割が見えてきます。'],
-  ['脈動させる', '明るく前向き。ワクワクで人を元気にする。', 'ワクワクに従って広げていく年。思い描いたこと（意図）が動き出します。'],
-  ['完成させる', '表に出ない土台づくりや、形にすること・育てることが得意。', 'これまで積み重ねてきたことが、目に見える形になって現れる年。'],
-  ['解放する', 'エネルギーが強く、独自の道を貫く。', 'いらないものを手放し、古い枠をほどく年。身軽になるほど、自分らしさが出てきます。'],
-  ['普遍化する', '人当たりがよく、自然と人が集まる相談役。', '分かち合い、まとめていく年。人と協力しながら、経験を整理していきます。'],
-  ['超越する', '多彩で器用。新しいサイクルを生み出す力。', '13年の集大成。しめくくりと、次の13年への準備の年です。']
+  ['統一する', '決めたら迷わず動き、人の先頭に立つ力。', '新しい13年の種をまく年。「これをやる」と心を決めることが、この1年のテーマになります。', 'ピンときたらすぐ決めて動ける。目的をはっきりさせ、人をまとめて引っぱっていける。', '細かな調整や器用さはやや苦手。ひとりで先に走りすぎることも。', '決めたことを言葉にして、まわりと目的を分かち合うと、力が何倍にもなります。'],
+  ['分極する', '意志が強く、ぶつかりながらも進んでいく努力家。', 'ふたつの間で揺れたり、壁に出会ったりしやすい年。向き合う課題がはっきり見えてきます。', '壁があるほど燃える粘り強さ。気力で困難を乗り越えていける。', '衝突や葛藤を経験しやすく、ふたつの気持ちの間で揺れやすい。', '「どちらも私」と両方を認めると、迷いがそのまま創造の力に変わります。'],
+  ['活性化する', '違う人や物事を結びつけ、食い違いを調整する力。', '人や物事がつながり、動きはじめる年。協力したり、誰かの役に立ったりする中で流れが生まれます。', '性質のちがう人や物事を結びつけ、場を動かせる。調整役として頼られる。', '人に合わせすぎて、自分のことを後回しにしがち。', 'じっと考えるより、動きながら整えていくほうが、持ち味が生きます。'],
+  ['定義する', '内側を掘り下げ、とことん探究する職人肌。', '形や枠組みを決め、じっくり学び深める年。自分なりのやり方が定まっていきます。', '納得するまで掘り下げる探究心。型やしくみをつくるのが得意。', '考えすぎて動き出しが遅くなったり、こだわりが強く出たりすることも。', '掘り下げた「深さ」こそが持ち味。調べたこと・わかったことを形にして出してみて。'],
+  ['力を与える', 'ふだんは控えめでも、いざというとき底力が出る。', '中心を定め、底力が出てくる年。目標をひとつに絞るほど、力が集まります。', 'いざというときの底力。中心が定まると、驚くほどの力を発揮する。', 'ふだんはのんびり控えめで、力を出し惜しみしてしまうことも。', '的をひとつに絞ること。「ここ」と決めた瞬間から、力が流れはじめます。'],
+  ['組織する', '冷静でマイペース。全体のバランスをとる力。', '自分のリズムとバランスを整え、土台を組み立てる年。比べず、自分のペースで。', '沈着冷静で、全体を見ながら組み立てられる。人と対等な関係を築ける。', '人と距離を置きがちで、そっけなく見られてしまうことも。', '自分のリズムを守ることがいちばんの力。そのうえで、ひとこと気持ちを添えてみて。'],
+  ['調律する', '情報に敏感で、まわりから情報が集まりやすい。', '13年のまんなか。情報やご縁がたくさん集まり、何を選ぶか（チューニング）がポイントになる年。', '情報への感度が高く、自然と情報やご縁が集まってくる。', '情報が多すぎて迷ったり、振り回されたりしやすい。', '集まったものを見きわめて選ぶこと。静かに自分に合わせる時間が、アンテナを澄ませます。'],
+  ['調和する', '面倒見がよく、まわりとの調和を大切にする。', '人と響き合い、支え合う年。まわりとの調和の中で、自分の役割が見えてきます。', '世話好きで、細やかなことによく気づく。人を支えることで場が整う。', '与えるばかりになって、疲れてしまうことも。', '与えるのと同じくらい、受け取ること。感謝を受け取ると、調和がもっと広がります。'],
+  ['脈動させる', '明るく前向き。ワクワクで人を元気にする。', 'ワクワクに従って広げていく年。思い描いたこと（意図）が動き出します。', '明るく前向きで、楽しいことを見つける天才。まわりを元気にする。', '楽しくないことは続きにくい。', '願いやワクワクを言葉にして発信すると、まわりへ波のように広がっていきます。'],
+  ['完成させる', '表に出ない土台づくりや、形にすること・育てることが得意。', 'これまで積み重ねてきたことが、目に見える形になって現れる年。', '土台をつくり、アイデアを形にする力。人を育てるのも上手。', '裏方に回りすぎて、自分の成果を後回しにしがち。', 'アイデアは書き出した瞬間から動き出します。形にしたものを、自分の成果として認めて。'],
+  ['解放する', 'エネルギーが強く、独自の道を貫く。', 'いらないものを手放し、古い枠をほどく年。身軽になるほど、自分らしさが出てきます。', 'エネルギーが強く、オリジナリティにあふれる。初志を貫ける。', '枠に収まらず、まわりとぶつかったり極端になったりすることも。', '手放すほど身軽になるタイプ。古い枠をゆるめるほど、独自の道がひらけます。'],
+  ['普遍化する', '人当たりがよく、自然と人が集まる相談役。', '分かち合い、まとめていく年。人と協力しながら、経験を整理していきます。', '人当たりがよく、相談されやすい。人とのつながりの中で物ごとをまとめられる。', '人の話を抱え込みすぎてしまうことも。', '話すこと・聞くことで整理されるタイプ。経験を分かち合うほど、力になります。'],
+  ['超越する', '多彩で器用。新しいサイクルを生み出す力。', '13年の集大成。しめくくりと、次の13年への準備の年です。', '多彩で器用。自分を肯定でき、意欲的に取り組める。新しい流れを生み出す。', 'やりたいことが広がりすぎて、焦ってしまうことも。', '焦らなくて大丈夫。時が満ちれば扉は開きます。じっくり熟成させて。']
 ];
 const toneStrip = cur => `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">${TONE_INFO.map((x, i) => {
   const n = i + 1, on = n === cur, done = n < cur;
@@ -288,6 +297,25 @@ const toneCard = (t, title, year) => { const x = TONE_INFO[t - 1];
     <h3 style="font-size:21px;line-height:1.45;margin:6px 0 0;">音${t}・${TNAME[t - 1]}の音 — ${x[0]}</h3>
     <p style="margin:10px 0 0;font-size:14.5px;line-height:2;"><b>音の性質</b>　<span class="muted">${x[1]}（キーワード：${TONE[t - 1]}）</span></p>
     ${year ? `<p style="margin:6px 0 0;font-size:14.5px;line-height:2;"><b>この1年に当てはめると</b>　<span class="muted">${x[2]}</span></p>${toneStrip(t)}` : `<p style="margin:6px 0 0;font-size:14px;line-height:2;" class="muted">生まれ持った音は一生変わりません。年回りの音は、誕生日ごとに1つずつ進みます。</p>`}</div>`; };
+function oto() {
+  const box = $('otoBox'), list = $('otoList'), my = st ? st.bt : 0;
+  if (!st) box.innerHTML = '<p class="muted">上で生年月日を入れると、ここにあなたの音が出ます。</p>';
+  else { const x = TONE_INFO[my - 1], sl = sealOf(st.bk);
+    box.innerHTML = `<div class="card elev-sm" style="padding:24px;max-width:820px;">
+      <span style="font-size:12.5px;letter-spacing:.06em;" class="muted">KIN${st.bk} ${sl.name}・音${my}</span>
+      <h3 style="font-size:clamp(22px,2.6vw,28px);line-height:1.4;margin:6px 0 0;">音${my}・${TNAME[my - 1]}の音 — ${x[0]}</h3>
+      <p style="margin:6px 0 0;font-size:15px;" class="muted">キーワード：${TONE[my - 1]}</p>
+      <dl style="margin:16px 0 0;display:grid;gap:12px;">
+        <div><dt style="font-weight:700;font-size:15px;">どんな音？</dt><dd style="margin:4px 0 0;font-size:15px;line-height:2;" class="muted">${x[1]}</dd></div>
+        <div><dt style="font-weight:700;font-size:15px;">持ち味</dt><dd style="margin:4px 0 0;font-size:15px;line-height:2;" class="muted">${x[3]}</dd></div>
+        <div><dt style="font-weight:700;font-size:15px;">出やすいクセ</dt><dd style="margin:4px 0 0;font-size:15px;line-height:2;" class="muted">${x[4]}</dd></div>
+        <div><dt style="font-weight:700;font-size:15px;">活かし方のヒント</dt><dd style="margin:4px 0 0;font-size:15px;line-height:2;" class="muted">${x[5]}</dd></div>
+      </dl>
+      <p style="margin:16px 0 0;font-size:14.5px;line-height:2;">紋章と合わせて読むと：<b>${sl.name}</b>（${(sl.kw || []).join('・')}）のキャラクターを、<b>「${x[0]}」</b>というリズムで生きる人。</p>
+    </div>`; }
+  list.innerHTML = `<table class="stack"><thead><tr><th class="n">音</th><th>名前</th><th>働き</th><th>どんな音？</th></tr></thead><tbody>${TONE_INFO.map((x, i) =>
+    `<tr class="${i + 1 === my ? 'now' : ''}"><td class="n" data-l="音">音${i + 1}</td><td data-l="名前">${TNAME[i]}</td><td data-l="働き">${x[0]}</td><td data-l="どんな音？">${x[1]}<br><span class="muted" style="font-size:13px">キーワード：${TONE[i]}</span></td></tr>`).join('')}</tbody></table>`;
+}
 function nen() {
   let Y = parseInt($('nenY').value, 10); if (!(Y >= 1900 && Y <= 2100)) return;
   $('nenTitle').textContent = Y;
@@ -304,7 +332,6 @@ function nen() {
   h += kinCard('この1年の年回りKIN', k, `<p style="margin:12px 0 0;font-size:15px;line-height:1.9;"><b>13年サイクルの${t}年目</b>（第${cyc}の13年）${t === 1 ? '<br>新しい13年のはじまりの年' : t === 13 ? '<br>13年のしめくくりの年' : t === 7 ? '<br>13年のまんなかの年' : ''}${a > 0 && a % 52 === 0 ? '<br>生まれたKINに戻る年' : ''}</p>`);
   h += `<div class="card" style="padding:18px 22px;"><span style="font-size:12.5px;letter-spacing:.06em;" class="muted">生まれたKIN（KIN${st.bk} ${fullName(st.bk)}）から見ると</span>${relHtml(k, st.bk)}</div>`;
   h += '</div>';
-  h += toneCard(st.bt, `あなたの生まれ持った音（KIN${st.bk}）`, false);
   h += toneCard(t, `この1年の年回りの音（13年サイクルの${t}年目）`, true);
   h += `<h3 style="font-size:19px;margin:30px 0 14px;">この1年を支える紋章</h3>
     <div class="cross">
@@ -317,7 +344,7 @@ function nen() {
   box.innerHTML = h;
 }
 const ro = new ResizeObserver(draw); ro.observe(svg);
-birthEl.addEventListener('input', () => { calc(); relation(); nen(); }); baseEl.addEventListener('input', () => { calc(); relation(); nen(); });
+birthEl.addEventListener('input', () => { calc(); relation(); oto(); nen(); }); baseEl.addEventListener('input', () => { calc(); relation(); oto(); nen(); });
 $('nenY').addEventListener('input', nen);
 $('nenPrev').addEventListener('click', () => { $('nenY').value = (+$('nenY').value || 2027) - 1; nen(); });
 $('nenNext').addEventListener('click', () => { $('nenY').value = (+$('nenY').value || 2027) + 1; nen(); });
@@ -328,7 +355,7 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(txt); btn.textContent = 'コピーしました'; } catch (e) { btn.textContent = 'コピーできませんでした'; }
   setTimeout(() => btn.textContent = '表をテキストでコピー', 1800);
 });
-calc(); relation(); nen();
+calc(); relation(); oto(); nen();
 }
 </script>
 </body>
