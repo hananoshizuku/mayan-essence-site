@@ -157,7 +157,7 @@ function render() {
   const k = yk(age), t = toneOf(k), cyc = Math.floor((bt - 1 + age) / 13) + 1;
   const na = age + ((13 - t) % 13 || 13), nb = bday(b, b.y + na);
   $('facts').innerHTML = [
-    ['生まれたKIN', `KIN${bk}`], ['太陽の紋章', chip(sealOf(bk))], ['音', `音${bt}`], ['ウェイブスペル', chip(wsOf(bk))],
+    ['生まれたKIN', `KIN${bk}`], ['太陽の紋章', chip(sealOf(bk))], ['音', `音${bt}（${TONE_INFO[bt - 1][0]}）`], ['ウェイブスペル', chip(wsOf(bk))],
     ['いまの年齢', `${age}歳`], ['今年の年回り', `KIN${k}`], ['今年の紋章', chip(sealOf(k))], ['13年サイクル', `${t}年目（音${t}）`], ['今年のキーワード', TONE[t - 1]]
   ].map(([l, v]) => `<li><span>${l}</span><b>${v}</b></li>`).join('');
   $('next').innerHTML = `次の音1の年（新しい13年のはじまり）は <b>${fmt(nb)}</b> の誕生日から、${na}歳の年です。<br><span class="hint muted">生まれてから数えて、第${cyc}の13年の中にいます${bt > 1 ? `（音${bt}生まれなので、最初の13年は途中から始まります）` : ''}。</span>`;
@@ -263,6 +263,32 @@ const relHtml = (x, b) => { const { out, extra } = relTo(x, b);
   if (extra.length) h += `<p style="margin:8px 0 0;font-size:14px;line-height:1.9;" class="muted">重なり：${extra.join('、')}</p>`;
   if (!out.length && !extra.length) h = '<p style="margin:10px 0 0;font-size:14px;line-height:1.9;" class="muted">あなたの紋章とは、類似・反対・神秘・ガイドの関係はありません。</p>';
   return h; };
+// 13の音（働き・性質・年回りとしての読み）
+const TONE_INFO = [
+  ['統一する', '決めたら迷わず動き、人の先頭に立つ力。', '新しい13年の種をまく年。「これをやる」と心を決めることが、この1年のテーマになります。'],
+  ['分極する', '意志が強く、ぶつかりながらも進んでいく努力家。', 'ふたつの間で揺れたり、壁に出会ったりしやすい年。向き合う課題がはっきり見えてきます。'],
+  ['活性化する', '違う人や物事を結びつけ、食い違いを調整する力。', '人や物事がつながり、動きはじめる年。協力したり、誰かの役に立ったりする中で流れが生まれます。'],
+  ['定義する', '内側を掘り下げ、とことん探究する職人肌。', '形や枠組みを決め、じっくり学び深める年。自分なりのやり方が定まっていきます。'],
+  ['力を与える', 'ふだんは控えめでも、いざというとき底力が出る。', '中心を定め、底力が出てくる年。目標をひとつに絞るほど、力が集まります。'],
+  ['組織する', '冷静でマイペース。全体のバランスをとる力。', '自分のリズムとバランスを整え、土台を組み立てる年。比べず、自分のペースで。'],
+  ['調律する', '情報に敏感で、まわりから情報が集まりやすい。', '13年のまんなか。情報やご縁がたくさん集まり、何を選ぶか（チューニング）がポイントになる年。'],
+  ['調和する', '面倒見がよく、まわりとの調和を大切にする。', '人と響き合い、支え合う年。まわりとの調和の中で、自分の役割が見えてきます。'],
+  ['脈動させる', '明るく前向き。ワクワクで人を元気にする。', 'ワクワクに従って広げていく年。思い描いたこと（意図）が動き出します。'],
+  ['完成させる', '表に出ない土台づくりや、形にすること・育てることが得意。', 'これまで積み重ねてきたことが、目に見える形になって現れる年。'],
+  ['解放する', 'エネルギーが強く、独自の道を貫く。', 'いらないものを手放し、古い枠をほどく年。身軽になるほど、自分らしさが出てきます。'],
+  ['普遍化する', '人当たりがよく、自然と人が集まる相談役。', '分かち合い、まとめていく年。人と協力しながら、経験を整理していきます。'],
+  ['超越する', '多彩で器用。新しいサイクルを生み出す力。', '13年の集大成。しめくくりと、次の13年への準備の年です。']
+];
+const toneStrip = cur => `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">${TONE_INFO.map((x, i) => {
+  const n = i + 1, on = n === cur, done = n < cur;
+  return `<span style="padding:6px 10px;border-radius:999px;font-size:13px;white-space:nowrap;${on ? 'background:var(--color-accent);color:#fff;font-weight:700;' : done ? 'background:var(--color-accent-100);' : 'background:var(--color-surface);opacity:.75;'}">${n} ${x[0]}</span>`; }).join('')}</div>`;
+const toneCard = (t, title) => { const x = TONE_INFO[t - 1];
+  return `<div class="card" style="padding:20px 22px;margin-top:var(--space-4);">
+    <span style="font-size:12.5px;letter-spacing:.06em;" class="muted">${title}</span>
+    <h3 style="font-size:21px;line-height:1.45;margin:6px 0 0;">音${t}・${TNAME[t - 1]}の音 — ${x[0]}</h3>
+    <p style="margin:10px 0 0;font-size:14.5px;line-height:2;"><b>音の性質</b>　<span class="muted">${x[1]}（キーワード：${TONE[t - 1]}）</span></p>
+    <p style="margin:6px 0 0;font-size:14.5px;line-height:2;"><b>この1年に当てはめると</b>　<span class="muted">${x[2]}</span></p>
+    ${toneStrip(t)}</div>`; };
 function nen() {
   let Y = parseInt($('nenY').value, 10); if (!(Y >= 1900 && Y <= 2100)) return;
   $('nenTitle').textContent = Y;
@@ -279,6 +305,7 @@ function nen() {
   h += kinCard('この1年の年回りKIN', k, `<p style="margin:12px 0 0;font-size:15px;line-height:1.9;"><b>13年サイクルの${t}年目</b>（第${cyc}の13年）${t === 1 ? '<br>新しい13年のはじまりの年' : t === 13 ? '<br>13年のしめくくりの年' : t === 7 ? '<br>13年のまんなかの年' : ''}${a > 0 && a % 52 === 0 ? '<br>生まれたKINに戻る年' : ''}</p>`);
   h += `<div class="card" style="padding:18px 22px;"><span style="font-size:12.5px;letter-spacing:.06em;" class="muted">生まれたKIN（KIN${st.bk} ${fullName(st.bk)}）から見ると</span>${relHtml(k, st.bk)}</div>`;
   h += '</div>';
+  h += toneCard(t, `この1年の音（13年サイクルの${t}年目）`);
   h += `<h3 style="font-size:19px;margin:30px 0 14px;">この1年を支える紋章</h3>
     <div class="cross">
       <div style="grid-area:g">${card(REL.guide[0], kg, kg === k ? '年回りの紋章そのものがガイド' : '')}</div>
