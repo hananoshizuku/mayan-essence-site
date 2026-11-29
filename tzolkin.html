@@ -17,25 +17,33 @@ h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700
 .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
 .kicker { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--color-accent-700); margin-bottom: 18px; }
 .muted { color: color-mix(in srgb, var(--color-text) 72%, transparent); }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: 28px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 28px; }
+.below { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .below { grid-template-columns: minmax(0, 1fr); } }
 .scroll { overflow-x: auto; padding-bottom: 6px; }
-.tz { display: grid; grid-template-columns: 8.5em repeat(13, minmax(34px, 1fr)); gap: 3px; min-width: 580px; }
-.hd { font-size: 12px; text-align: center; color: color-mix(in srgb, var(--color-text) 60%, transparent); padding: 4px 0; }
-.sl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
-.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
-.c { position: relative; aspect-ratio: 1 / 1; min-height: 34px; border: 0; border-radius: 6px; font: 600 12.5px 'Zen Maru Gothic', sans-serif; cursor: pointer; color: var(--color-text); padding: 0; }
-.c:focus-visible { outline: 2px solid var(--color-accent-700); outline-offset: 1px; }
-.c.black { background: #2b2725 !important; color: #f5ead8; }
-.c.mid { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent-2) 70%, transparent); }
-.c.today::after, .c.me::after, .c.sel::after { content: ""; position: absolute; inset: -3px; border-radius: 8px; pointer-events: none; }
+.tz { display: grid; grid-template-columns: 10em repeat(13, minmax(44px, 1fr)); border-top: 1px solid #c9bfb2; border-left: 1px solid #c9bfb2; min-width: 760px; background: #fff; }
+.tz > * { border-right: 1px solid #c9bfb2; border-bottom: 1px solid #c9bfb2; }
+.hd { display: grid; place-items: center; padding: 6px 0; background: #fff; }
+.corner { background: #fff; }
+.sl { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; white-space: nowrap; padding: 0 8px; text-decoration: none; color: var(--color-text); background: #fff; }
+.sl:hover { color: var(--color-accent-700); }
+.sq { width: 26px; height: 26px; border-radius: 4px; flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 700; border: 1px solid #0003; }
+.c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 46px; border: 0; border-right: 1px solid #c9bfb2; border-bottom: 1px solid #c9bfb2; border-radius: 0; font: 600 14px 'Zen Maru Gothic', sans-serif; cursor: pointer; color: #201e1d; padding: 4px 0; }
+.c svg { display: block; }
+.c:focus-visible { outline: 3px solid var(--color-accent-700); outline-offset: -3px; z-index: 2; }
+.c.black { background: #1f1b1a !important; color: #fff; }
+.c.today::after, .c.me::after, .c.sel::after { content: ""; position: absolute; inset: 2px; pointer-events: none; z-index: 1; }
 .c.today::after { border: 3px solid var(--color-accent); }
 .c.me::after { border: 3px dashed var(--color-accent-2-700); }
-.c.sel::after { border: 3px solid var(--color-text); }
-.c .tag { position: absolute; left: 2px; right: 2px; bottom: 1px; font-size: 9.5px; line-height: 1.1; font-weight: 700; }
+.c.sel::after { border: 3px solid #201e1d; }
+.c.black.sel::after { border-color: #fff; }
+.c.rel { box-shadow: inset 0 0 0 3px var(--color-accent-2-600); }
+.c .tag { position: absolute; top: 2px; right: 3px; font-size: 10px; font-weight: 700; color: var(--color-accent-2-800); background: #fffc; border-radius: 3px; padding: 0 2px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; margin: 16px 0 0; padding: 0; list-style: none; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .sw { width: 18px; height: 18px; border-radius: 4px; display: inline-block; flex: none; }
-.panel { padding: 22px; position: sticky; top: 16px; }
+.panel { padding: 22px; }
 .panel .input { width: 100%; min-height: 44px; font-size: 16px; font-family: inherit; }
 .facts { list-style: none; margin: 10px 0 0; padding: 0; }
 .facts li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--color-divider); font-size: 14.5px; }
@@ -44,7 +52,6 @@ h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700
 .facts a { text-decoration: none; color: inherit; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .note { font-size: 14px; line-height: 2; max-width: 48em; }
-@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .panel { position: static; } }
 </style>
 </head>
 <body>
@@ -61,30 +68,33 @@ h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700
   <section style="padding: 72px 0 40px;">
     <span class="kicker">ツォルキン表</span>
     <h1 style="font-size: clamp(30px, 4.4vw, 46px); line-height: 1.35;">260日のツォルキン表</h1>
-    <p class="muted" style="font-size: 16px; line-height: 2.1; max-width: 42em; margin: 22px 0 0;">20の紋章（たて）と13の音（よこ）が組み合わさってできる、260のKIN。左上のKIN1から下へ進み、KIN260で一巡します。マスを押すと、そのKINの紋章・音・ウェイブスペルと、関係の深いKIN（ガイド・類似・反対・神秘）が表の上に浮かびあがります。</p>
+    <p class="muted" style="font-size: 16px; line-height: 2.1; max-width: 42em; margin: 22px 0 0;">20の紋章（たて）と13の音（よこ）が組み合わさってできる、260のKIN。左上のKIN1から下へ進み、KIN260で一巡します。マスを押すと、表の下にそのKINの紋章・音・ウェイブスペルと、関係の深いKIN（ガイド・類似・反対・神秘・鏡の向こう）が出ます。</p>
 
     <div class="layout">
       <div>
         <div class="scroll"><div class="tz" id="tz" role="grid" aria-label="ツォルキン表"></div></div>
         <ul class="legend">
-          <li><span class="sw" style="background:#2b2725"></span>黒KIN（銀河の活性化の入り口）</li>
-          <li><span class="sw" style="box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent-2) 70%, transparent)"></span>真ん中の列（神秘の柱）</li>
+          <li><span class="sw" style="background:#f6c9dc"></span><span class="sw" style="background:#ffffff;border:1px solid #c9bfb2"></span><span class="sw" style="background:#cfe6f7"></span><span class="sw" style="background:#fbf0a0"></span>マスの色＝ウェイブスペルの色（赤・白・青・黄）</li>
+          <li><span class="sw" style="background:#1f1b1a"></span>黒KIN</li>
           <li><span class="sw" style="border:3px solid var(--color-accent)"></span>今日</li>
           <li><span class="sw" style="border:3px dashed var(--color-accent-2-700)"></span>あなたのKIN</li>
-          <li><span class="sw" style="border:3px solid var(--color-text)"></span>選んだKIN</li>
         </ul>
+        <p class="muted" style="font-size: 13.5px; margin: 10px 0 0;">マスの上の点と線はマヤ数字で、その日の音（点＝1、線＝5）。表のいちばん上は列の番号です。</p>
       </div>
-      <aside class="card elev-sm panel">
-        <label for="birth" style="display:block; font-weight:500; margin-bottom:6px;">生年月日（あなたのKINに印をつけます）</label>
-        <input class="input" type="date" id="birth" min="1900-01-01" max="2100-12-31">
-        <div id="info" style="margin-top: 18px;"></div>
-        <div class="btns"><button type="button" class="btn btn-secondary" id="goToday">今日のKIN</button><button type="button" class="btn btn-secondary" id="goMe">あなたのKIN</button></div>
-      </aside>
+      <div class="below">
+        <div class="card elev-sm panel">
+          <label for="birth" style="display:block; font-weight:500; margin-bottom:6px;">生年月日（あなたのKINに印をつけます）</label>
+          <input class="input" type="date" id="birth" min="1900-01-01" max="2100-12-31">
+          <div class="btns"><button type="button" class="btn btn-secondary" id="goToday">今日のKIN</button><button type="button" class="btn btn-secondary" id="goMe">あなたのKIN</button></div>
+          <label style="display:flex; gap:8px; align-items:center; margin-top:14px; font-size:14.5px;"><input type="checkbox" id="showRel" style="width:20px;height:20px"> 関係するKINを表に表示する</label>
+        </div>
+        <div class="card elev-sm panel" id="info"></div>
+      </div>
     </div>
   </section>
 
   <section style="padding: 0 0 56px;">
-    <p class="note muted">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。マスの中の小さな文字は、選んだKINから見た関係（ガ＝ガイド、類＝類似、反＝反対、神＝神秘、鏡＝鏡の向こう）です。紋章名を押すと、その紋章のエッセンスのページが開きます。</p>
+    <p class="note muted">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。「関係するKINを表に表示する」にチェックを入れると、選んだKINから見た関係のマスに印（ガ＝ガイド、類＝類似、反＝反対、神＝神秘、鏡＝鏡の向こう）がつきます。紋章名を押すと、その紋章のエッセンスのページが開きます。</p>
   </section>
 
   <footer style="padding: 40px 0 56px; font-size: 13px; line-height: 2;" class="muted">
@@ -112,28 +122,35 @@ const now = new Date(), todayK = window.calcKin(now.getFullYear(), now.getMonth(
 let meK = 0, selK = todayK;
 try { const s = localStorage.getItem('maya13-birth'); if (s) $('birth').value = s; } catch (e) {}
 
-// 表をつくる（列＝13、行＝20の紋章）
+// マヤ数字（点＝1、線＝5。点が上、線が下）
+const BG = { red: '#f6c9dc', white: '#ffffff', blue: '#cfe6f7', yellow: '#fbf0a0' };
+const SQ = { red: '#d9473a', white: '#ffffff', blue: '#3f8fd1', yellow: '#f2d21e' };
+const num = (t, color) => { const bars = Math.floor(t / 5), dots = t % 5, W = 30, rows = bars + (dots ? 1 : 0), H = rows * 5 + 1; let g = '', y = 1;
+  if (dots) { const gap = 6, x0 = W / 2 - (dots - 1) * gap / 2; for (let i = 0; i < dots; i++) g += `<circle cx="${x0 + i * gap}" cy="${y + 1.6}" r="1.8"/>`; y += 5; }
+  for (let i = 0; i < bars; i++) { g += `<rect x="4" y="${y}" width="${W - 8}" height="2.4" rx="1"/>`; y += 5; }
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="${color}" aria-hidden="true">${g}</svg>`; };
 const tz = $('tz');
-let h = '<div></div>';
-for (let c = 1; c <= 13; c++) h += `<div class="hd">${c}</div>`;
+let h = '<div class="corner"></div>';
+for (let c = 1; c <= 13; c++) h += `<div class="hd" title="${c}列目">${num(c, '#201e1d')}</div>`;
 for (let r = 0; r < 20; r++) {
   const s = DATA[r];
-  h += `<a class="sl" href="monshou.dc.html?n=${s.no}" style="text-decoration:none;color:inherit"><span class="dot" style="background:${col(s).accent}"></span>${s.name}</a>`;
+  h += `<a class="sl" href="monshou.dc.html?n=${s.no}"><span class="sq" style="background:${SQ[s.c]};color:${s.c === 'white' || s.c === 'yellow' ? '#201e1d' : '#fff'}">${s.no}</span>${s.name}</a>`;
   for (let c = 0; c < 13; c++) {
-    const k = c * 20 + r + 1;
-    h += `<button type="button" class="c${BLACK.has(k) ? ' black' : ''}${c === 6 ? ' mid' : ''}" data-k="${k}" style="background:${col(s).bg}" aria-label="KIN${k} ${s.name} 音${toneOf(k)}">${k}<span class="tag"></span></button>`;
+    const k = c * 20 + r + 1, t = toneOf(k), black = BLACK.has(k);
+    h += `<button type="button" class="c${black ? ' black' : ''}" data-k="${k}" style="background:${BG[wsOf(k).c]}" aria-label="KIN${k} ${s.name} 音${t}">${num(t, black ? '#fff' : '#201e1d')}<span>${k}</span><span class="tag"></span></button>`;
   }
 }
 tz.innerHTML = h;
 const cells = new Map([...tz.querySelectorAll('.c')].map(b => [+b.dataset.k, b]));
 
 function paint() {
-  const r = rel(selK), tags = {};
-  for (const [key, k] of Object.entries(r)) if (k !== selK) tags[k] = (tags[k] ? tags[k] + '・' : '') + TAG[key];
+  const r = rel(selK), tags = {}, show = $('showRel').checked;
+  if (show) for (const [key, k] of Object.entries(r)) if (k !== selK) tags[k] = (tags[k] ? tags[k] + '・' : '') + TAG[key];
   cells.forEach((b, k) => {
     b.classList.toggle('today', k === todayK);
     b.classList.toggle('me', k === meK);
     b.classList.toggle('sel', k === selK);
+    b.classList.toggle('rel', !!tags[k]);
     b.querySelector('.tag').textContent = tags[k] || '';
   });
   const s = sealOf(selK), t = toneOf(selK), link = x => `<a href="monshou.dc.html?n=${sealOf(x).no}"><span class="dot" style="display:inline-block;vertical-align:-1px;background:${col(sealOf(x)).accent}"></span> ${sealOf(x).name}</a>`;
@@ -158,6 +175,7 @@ function setMe() {
 }
 tz.addEventListener('click', e => { const b = e.target.closest('.c'); if (b) { selK = +b.dataset.k; paint(); } });
 $('birth').addEventListener('input', () => { setMe(); if (meK) selK = meK; paint(); });
+$('showRel').addEventListener('change', paint);
 $('goToday').addEventListener('click', () => { selK = todayK; paint(); cells.get(todayK).focus(); });
 $('goMe').addEventListener('click', () => { if (meK) { selK = meK; paint(); cells.get(meK).focus(); } });
 setMe(); paint();
