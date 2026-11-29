@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ツォルキン表 — マヤンエッセンス</title>
+<link rel="stylesheet" href="_ds/organic-83d68ea2-b13d-468d-bf8d-c446c9904375/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<script src="./monshou-data.js"></script>
+<style>
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: 'Zen Maru Gothic', var(--font-body); text-wrap: pretty; overflow-x: clip; }
+* { box-sizing: border-box; min-width: 0; }
+a { color: var(--color-accent-700); }
+h1,h2,h3 { font-family: 'Zen Maru Gothic', var(--font-heading); font-weight: 700; margin: 0; }
+.nav { flex-wrap: wrap; gap: 6px 18px; }
+.nav a { text-decoration: none; color: var(--color-text); white-space: nowrap; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+.kicker { display: block; font-size: 13px; letter-spacing: 0.1em; color: var(--color-accent-700); margin-bottom: 18px; }
+.muted { color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: 28px; }
+.scroll { overflow-x: auto; padding-bottom: 6px; }
+.tz { display: grid; grid-template-columns: 8.5em repeat(13, minmax(34px, 1fr)); gap: 3px; min-width: 580px; }
+.hd { font-size: 12px; text-align: center; color: color-mix(in srgb, var(--color-text) 60%, transparent); padding: 4px 0; }
+.sl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
+.c { position: relative; aspect-ratio: 1 / 1; min-height: 34px; border: 0; border-radius: 6px; font: 600 12.5px 'Zen Maru Gothic', sans-serif; cursor: pointer; color: var(--color-text); padding: 0; }
+.c:focus-visible { outline: 2px solid var(--color-accent-700); outline-offset: 1px; }
+.c.black { background: #2b2725 !important; color: #f5ead8; }
+.c.mid { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent-2) 70%, transparent); }
+.c.today::after, .c.me::after, .c.sel::after { content: ""; position: absolute; inset: -3px; border-radius: 8px; pointer-events: none; }
+.c.today::after { border: 3px solid var(--color-accent); }
+.c.me::after { border: 3px dashed var(--color-accent-2-700); }
+.c.sel::after { border: 3px solid var(--color-text); }
+.c .tag { position: absolute; left: 2px; right: 2px; bottom: 1px; font-size: 9.5px; line-height: 1.1; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; margin: 16px 0 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 18px; border-radius: 4px; display: inline-block; flex: none; }
+.panel { padding: 22px; position: sticky; top: 16px; }
+.panel .input { width: 100%; min-height: 44px; font-size: 16px; font-family: inherit; }
+.facts { list-style: none; margin: 10px 0 0; padding: 0; }
+.facts li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--color-divider); font-size: 14.5px; }
+.facts li span:first-child { color: color-mix(in srgb, var(--color-text) 62%, transparent); white-space: nowrap; }
+.facts b { text-align: right; }
+.facts a { text-decoration: none; color: inherit; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.note { font-size: 14px; line-height: 2; max-width: 48em; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .panel { position: static; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.dc.html" class="nav-brand" style="font-family: 'Zen Maru Gothic', var(--font-heading);">マヤンエッセンス</a>
+  <a href="index.dc.html#monshou">20の紋章</a>
+  <a href="index.dc.html#shindan">紋章診断</a>
+  <a href="cycle13.html">13年サイクル</a>
+  <a href="tzolkin.html" aria-current="page">ツォルキン表</a>
+  <a href="index.dc.html#faq">よくある質問</a>
+  <a href="toriatsukai.dc.html">お取り扱い</a>
+</nav>
+<div class="wrap">
+  <section style="padding: 72px 0 40px;">
+    <span class="kicker">ツォルキン表</span>
+    <h1 style="font-size: clamp(30px, 4.4vw, 46px); line-height: 1.35;">260日のツォルキン表</h1>
+    <p class="muted" style="font-size: 16px; line-height: 2.1; max-width: 42em; margin: 22px 0 0;">20の紋章（たて）と13の音（よこ）が組み合わさってできる、260のKIN。左上のKIN1から下へ進み、KIN260で一巡します。マスを押すと、そのKINの紋章・音・ウェイブスペルと、関係の深いKIN（ガイド・類似・反対・神秘）が表の上に浮かびあがります。</p>
+
+    <div class="layout">
+      <div>
+        <div class="scroll"><div class="tz" id="tz" role="grid" aria-label="ツォルキン表"></div></div>
+        <ul class="legend">
+          <li><span class="sw" style="background:#2b2725"></span>黒KIN（銀河の活性化の入り口）</li>
+          <li><span class="sw" style="box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent-2) 70%, transparent)"></span>真ん中の列（神秘の柱）</li>
+          <li><span class="sw" style="border:3px solid var(--color-accent)"></span>今日</li>
+          <li><span class="sw" style="border:3px dashed var(--color-accent-2-700)"></span>あなたのKIN</li>
+          <li><span class="sw" style="border:3px solid var(--color-text)"></span>選んだKIN</li>
+        </ul>
+      </div>
+      <aside class="card elev-sm panel">
+        <label for="birth" style="display:block; font-weight:500; margin-bottom:6px;">生年月日（あなたのKINに印をつけます）</label>
+        <input class="input" type="date" id="birth" min="1900-01-01" max="2100-12-31">
+        <div id="info" style="margin-top: 18px;"></div>
+        <div class="btns"><button type="button" class="btn btn-secondary" id="goToday">今日のKIN</button><button type="button" class="btn btn-secondary" id="goMe">あなたのKIN</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <section style="padding: 0 0 56px;">
+    <p class="note muted">計算はドリームスペル（13の月の暦）方式で、2月29日は2月28日と同じKINとして数えます。マスの中の小さな文字は、選んだKINから見た関係（ガ＝ガイド、類＝類似、反＝反対、神＝神秘、鏡＝鏡の向こう）です。紋章名を押すと、その紋章のエッセンスのページが開きます。</p>
+  </section>
+
+  <footer style="padding: 40px 0 56px; font-size: 13px; line-height: 2;" class="muted">
+    マヤンエッセンス — <a href="https://hananoshizuku.jp/" target="_blank" rel="noopener">花のしずく</a>のフラワーエッセンスブレンド
+  </footer>
+</div>
+
+<script>
+{
+const DATA = window.MONSHOU_DATA, COLORS = window.SEAL_COLORS;
+const BLACK = new Set([1,20,22,39,43,50,51,58,64,69,72,77,85,88,93,96,106,107,108,109,110,111,112,113,114,115,146,147,148,149,150,151,152,153,154,155,165,168,173,176,184,189,192,197,203,210,211,218,222,239,241,260]);
+const GUIDE = [0, 12, 4, 16, 8];
+const mod = (a, n) => ((a % n) + n) % n;
+const sealOf = k => DATA[mod(k - 1, 20)];
+const toneOf = k => mod(k - 1, 13) + 1;
+const wsOf = k => DATA[mod(k - toneOf(k), 20)];
+const col = s => COLORS[s.c] || {};
+const kinFrom = (s, t) => { for (let k = 1; k <= 260; k++) if (mod(k - 1, 20) === s && toneOf(k) === t) return k; return 0; };
+const rel = k => { const s = mod(k - 1, 20), t = toneOf(k); return {
+  guide: kinFrom(mod(s + GUIDE[(t - 1) % 5], 20), t), ruiji: kinFrom(mod(17 - s, 20), t), hantai: mod(k + 129, 260) + 1, shinpi: kinFrom(mod(19 - s, 20), t), kagami: 261 - k }; };
+const TAG = { guide: 'ガ', ruiji: '類', hantai: '反', shinpi: '神', kagami: '鏡' };
+const $ = id => document.getElementById(id);
+const parse = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
+const now = new Date(), todayK = window.calcKin(now.getFullYear(), now.getMonth() + 1, now.getDate()).kin;
+let meK = 0, selK = todayK;
+try { const s = localStorage.getItem('maya13-birth'); if (s) $('birth').value = s; } catch (e) {}
+
+// 表をつくる（列＝13、行＝20の紋章）
+const tz = $('tz');
+let h = '<div></div>';
+for (let c = 1; c <= 13; c++) h += `<div class="hd">${c}</div>`;
+for (let r = 0; r < 20; r++) {
+  const s = DATA[r];
+  h += `<a class="sl" href="monshou.dc.html?n=${s.no}" style="text-decoration:none;color:inherit"><span class="dot" style="background:${col(s).accent}"></span>${s.name}</a>`;
+  for (let c = 0; c < 13; c++) {
+    const k = c * 20 + r + 1;
+    h += `<button type="button" class="c${BLACK.has(k) ? ' black' : ''}${c === 6 ? ' mid' : ''}" data-k="${k}" style="background:${col(s).bg}" aria-label="KIN${k} ${s.name} 音${toneOf(k)}">${k}<span class="tag"></span></button>`;
+  }
+}
+tz.innerHTML = h;
+const cells = new Map([...tz.querySelectorAll('.c')].map(b => [+b.dataset.k, b]));
+
+function paint() {
+  const r = rel(selK), tags = {};
+  for (const [key, k] of Object.entries(r)) if (k !== selK) tags[k] = (tags[k] ? tags[k] + '・' : '') + TAG[key];
+  cells.forEach((b, k) => {
+    b.classList.toggle('today', k === todayK);
+    b.classList.toggle('me', k === meK);
+    b.classList.toggle('sel', k === selK);
+    b.querySelector('.tag').textContent = tags[k] || '';
+  });
+  const s = sealOf(selK), t = toneOf(selK), link = x => `<a href="monshou.dc.html?n=${sealOf(x).no}"><span class="dot" style="display:inline-block;vertical-align:-1px;background:${col(sealOf(x)).accent}"></span> ${sealOf(x).name}</a>`;
+  const flags = [selK === todayK ? '今日' : '', selK === meK ? 'あなたのKIN' : '', BLACK.has(selK) ? '黒KIN' : ''].filter(Boolean).join('・');
+  $('info').innerHTML = `<h2 style="font-size: 26px; line-height: 1.3;">KIN${selK}</h2>
+    <p style="margin: 4px 0 0; font-size: 15px;">${s.name}・音${t}${flags ? `　<span class="muted" style="font-size:13px">${flags}</span>` : ''}</p>
+    <ul class="facts">
+      <li><span>太陽の紋章</span><b>${link(selK)}</b></li>
+      <li><span>ウェイブスペル</span><b><a href="monshou.dc.html?n=${wsOf(selK).no}"><span class="dot" style="display:inline-block;vertical-align:-1px;background:${col(wsOf(selK)).accent}"></span> ${wsOf(selK).name}</a></b></li>
+      <li><span>ガイド</span><b>${link(r.guide)} KIN${r.guide}</b></li>
+      <li><span>類似</span><b>${link(r.ruiji)} KIN${r.ruiji}</b></li>
+      <li><span>反対</span><b>${link(r.hantai)} KIN${r.hantai}</b></li>
+      <li><span>神秘</span><b>${link(r.shinpi)} KIN${r.shinpi}</b></li>
+      <li><span>鏡の向こう</span><b>${link(r.kagami)} KIN${r.kagami}</b></li>
+    </ul>`;
+}
+function setMe() {
+  const b = parse($('birth').value);
+  meK = b ? (window.calcKin(b.y, b.m, b.d) || {}).kin || 0 : 0;
+  if (b) { try { localStorage.setItem('maya13-birth', $('birth').value); } catch (e) {} }
+  $('goMe').disabled = !meK;
+}
+tz.addEventListener('click', e => { const b = e.target.closest('.c'); if (b) { selK = +b.dataset.k; paint(); } });
+$('birth').addEventListener('input', () => { setMe(); if (meK) selK = meK; paint(); });
+$('goToday').addEventListener('click', () => { selK = todayK; paint(); cells.get(todayK).focus(); });
+$('goMe').addEventListener('click', () => { if (meK) { selK = meK; paint(); cells.get(meK).focus(); } });
+setMe(); paint();
+}
+</script>
+</body>
+</html>
